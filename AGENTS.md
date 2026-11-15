@@ -2,28 +2,39 @@
 
 Instructions for any coding agent (or human) working in this repo. Read this before starting any task.
 
-# This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
-
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
-
-
 ## What this project is
 
 A teaching site for the Software & AI division of Ingenium Society Club. Members browse practical, code-focused tutorials through a file-explorer-style UI: a collapsible folder tree on the left, rendered content on the right — similar to VS Code or Obsidian.
 
-**It is a sequenced curriculum, not a topic library.** Content is ordered so each section assumes the previous one. As of 2026-09-21 the sequence is:
+**The reader is a high-schooler who has never opened a terminal.** Write for that person. Assume no prior tooling knowledge, no computer-science vocabulary, and maths no further than school gives them. They are here to build things, not to pass an exam.
 
-1. `terminal-basics` (order 2)
+**Practicality over theory is the house rule.** A page earns its place by changing what the reader can do on their own machine. Theory appears only where it changes what they type — an analogy that makes `PATH` click is doing work; a paragraph on how a shell parses tokens is not. This is an *engineering* curriculum: the goal is someone who can clone a project, run it, debug it, and ship a change.
+
+**It is a sequenced curriculum, not a topic library.** Content is ordered so each section assumes the previous one. As of 2026-11-15 the sequence is:
+
+**The toolchain**
+
+1. `terminal-basics` (order 2) — plus two platform sub-tracks, `unix` (7) and `windows` (8)
 2. `virtual-environments` (3)
 3. `package-managers` (4)
+
+**Using it**
+
 4. `version-control` (5)
 5. `first-project` (6)
 
-Sections chain deliberately: terminal ends on `PATH` because that's what makes virtual environments legible; version control comes after the toolchain because it's a tool, not a topic. Preserve that when adding content.
+**Building with it**
+
+6. `python` (7)
+7. `ai-engineering` (8)
+
+Order 1 is reserved for a future `ide` section.
+
+Sections chain deliberately: terminal ends on `PATH` because that's what makes virtual environments legible; version control comes after the toolchain because it's a tool, not a topic. Preserve that when adding content — the front of each section should be reachable from the end of the previous one.
 
 `first-project` is the payoff — it walks the reader through cloning, running, modifying and contributing to **this site**. Keep it working; it's the section that turns the rest into something real.
+
+`ai-engineering` is the division's namesake and the end of the current sequence: it assumes a terminal, an environment, `uv`, git, and Python all at once. Don't move it earlier.
 
 ## Hard constraints — do not deviate without asking
 
@@ -34,20 +45,42 @@ Sections chain deliberately: terminal ends on `PATH` because that's what makes v
 - **Content and code stay separate.** All tutorial content lives under `/content` at the repo root — never inside `/src`. Components live in `/src/components` and are referenced by name from MDX.
 - **MDX content is executable.** Content files can import and run code at build time. This repo accepts pull requests from members, so review MDX diffs for anything that isn't presentation.
 
+## Writing rules for content
+
+These are the rules a page is judged against. They matter more than the plumbing in this file.
+
+- **Write for someone who is stuck, not someone who is curious.** Every page should resolve a real problem the reader will hit — ideally naming the error message verbatim, so the page is what they find when they search for it.
+- **Recommend one thing.** Where two tools exist (`pip` vs `uv`, `venv` vs `uv`), teach the mechanics of both but say plainly which to use. A beginner cannot weigh trade-offs they have never experienced.
+- **No "this is out of scope" hedges.** If a page raises a question, it either answers it or links to where it is answered. Dead ends are where beginners quit.
+- **Code first, prose second.** Short paragraphs, a runnable example, and a "Quick reference" table at the end of most pages.
+- **Type it, don't read it.** Pages should tell the reader to run every example. Reading code and nodding is the most common way to learn nothing.
+- **Link to the sibling page that continues the thought**, using absolute paths (`/tutorials/section/page`), never relative ones. `npm run check:content` fails on links that don't resolve.
+- **Never claim a section is "being written"** without checking. The sequence above is the current state of the content — if a topic exists, link it; if it doesn't, say what it is and stop.
+
 ## Directory structure
 
 ```
 /content                          # all tutorial content — arbitrary nesting depth allowed
-  /terminal-basics/
-    index.md                      # shown when the folder itself is opened
-    what-is-a-terminal.md
-    navigating-the-filesystem.md
-  /first-project/
-    index.mdx                     # .mdx when a page needs interactive components
-    get-it-running.mdx
+  index.md                        # the /tutorials landing page — the curriculum overview
+  /terminal-basics/               # order 2 — concepts common to every platform
+    index.mdx                     # routes the reader to the right platform track
+    what-is-a-terminal.mdx
+    navigating-the-filesystem.mdx
+    /unix/                        # order 7 — shell config, permissions, installing tools
+    /windows/                     # order 8 — PowerShell, drives, env vars, WSL
+  /virtual-environments/          # order 3
+  /package-managers/              # order 4
+  /version-control/               # order 5
+  /first-project/                 # order 6 — clone, run, change, ship *this* site
+  /python/                        # order 7 — language, practical subset only
+  /ai-engineering/                # order 8 — the division's namesake
+
+/scripts
+  check-content.mjs               # frontmatter + link + MDX-compile checks
 
 /src
   /app
+    page.tsx                      # marketing landing page at /
     /tutorials/[...slug]/page.tsx # catch-all route — resolves any content path
     /tutorials/page.tsx           # the /tutorials root, renders content/index.md
     /tutorials/layout.tsx         # split-pane shell (tree + preview)
@@ -71,6 +104,8 @@ Sections chain deliberately: terminal ends on `PATH` because that's what makes v
 /public
 ```
 
+The tree above is a sample, not an inventory — run `find content -type f` for the real list. Content is the bulk of this repo and it grows; the code under `/src` should stay small enough to read in one sitting.
+
 ## Routing / slug convention
 
 File path maps 1:1 to URL: `content/terminal-basics/git-basics.md` → `/tutorials/terminal-basics/git-basics`. The extension is not part of the URL — `.md` and `.mdx` resolve identically. Filenames and folder names are kebab-case — no separate slug field needed.
@@ -83,14 +118,17 @@ Identical for `.md` and `.mdx` — both are parsed with `gray-matter` before ren
 
 ```yaml
 ---
-title: "What is Git?"
-category: "Tools"
+title: "What is a Terminal?"
+category: "Terminal"
 difficulty: "beginner"   # beginner | intermediate | advanced
-updatedAt: "2026-09-07"
+updatedAt: "2026-09-21"
 order: 1                 # optional — controls sidebar position among siblings; ascending, lower = earlier. Omit to sort alphabetically after ordered items.
 ---
 ```
-Do not invent additional required fields without updating this file.
+
+A folder's sidebar position comes from the `order` in its own `index.md`, not from its children — that is how the top-level sequence above is expressed. `index.md` is never listed as a tree child; it is reachable through the folder's "View" link. `category` is set on every file for future grouping but is not read by any code yet.
+
+Do not invent additional required fields without updating this file. `track` and `prereqs` have been proposed to express the sequence in the UI rather than only in prose; neither exists yet.
 
 ## Libraries to use
 
@@ -169,3 +207,13 @@ Escaping inside MDX attributes:
 Work through `TASKS.md` in order, top to bottom. Mark items done as you complete them. Stop and ask before making an architectural decision that isn't already specified above.
 
 Before committing any content change, run `npm run check:content`. It takes a few seconds and catches the silent 404 class of failure that nothing else will.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+# This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->

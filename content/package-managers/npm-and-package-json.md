@@ -2,7 +2,7 @@
 title: "npm and package.json"
 category: "Dependencies"
 difficulty: "beginner"
-updatedAt: "2026-09-21"
+updatedAt: "2026-11-15"
 order: 4
 ---
 
@@ -164,3 +164,7 @@ npm ships with Node. Alternatives exist and are all reasonable:
 | Run a script | `npm run name` |
 | Run a one-off tool | `npx name` |
 | See where a package lives | `npm ls name` |
+
+## Next
+
+**[Version Control](/tutorials/version-control)** — you can install dependencies and run a project. Now you need a way to keep a history of what you change, and to undo it.

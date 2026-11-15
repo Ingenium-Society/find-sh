@@ -2,7 +2,7 @@
 title: "When It Breaks"
 category: "Project"
 difficulty: "beginner"
-updatedAt: "2026-09-21"
+updatedAt: "2026-11-15"
 order: 4
 ---
 
@@ -201,3 +201,9 @@ Then ask. When you do, include the command you ran, the complete error, and what
 Every error in this page is a solved problem. Someone has hit it, written it up, and moved on.
 
 Reading errors is a skill, and it's the highest-return one in this entire curriculum. Everything else is vocabulary you can look up.
+
+## Next
+
+You've now done the whole loop on a real repository: clone, install, run, change, ship — and fix it when it broke.
+
+**[Python](/tutorials/python)** is the next section, and it starts from the assumption that none of that is a mystery to you any more. That's the whole reason it comes last.
