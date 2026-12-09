@@ -155,7 +155,6 @@ Available globally in any `.mdx` file — no import needed.
 | `<CommandTabs>` | `label`, `mac`, `linux`, `windows`, `windowsNote` | Any command that differs per platform. Auto-selects the reader's OS. |
 | `<CheckYourself>` | `question`; children = the answer | End-of-section recall. Deliberately unscored. |
 | `<FileSystemExplorer>` | none | Interactive directory tree + terminal. Used on `navigating-the-filesystem` to show what `pwd`, `ls`, `cd` actually do. |
-
 | `<ComputerSimulator />` | none | Schematic open/edit/save/power-loss exercise; no real device access. |
 | `<ProgramStepper />` | none | Fixed program traces and a typo example; never executes source code. |
 | `<LocalhostSimulator />` | none | Fixed request/response simulation; never uses the network. |
