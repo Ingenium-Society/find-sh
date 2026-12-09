@@ -3,6 +3,10 @@ import Callout from '@/components/Callout';
 import CommandTabs from '@/components/CommandTabs';
 import CheckYourself from '@/components/CheckYourself';
 import FileSystemExplorer from '@/components/FileSystemExplorer';
+import ComputerSimulator from '@/components/learning/ComputerSimulator';
+import ProgramStepper from '@/components/learning/ProgramStepper';
+import LocalhostSimulator from '@/components/learning/LocalhostSimulator';
+import Quiz from '@/components/learning/Quiz';
 
 /**
  * Components available globally inside any .mdx file in /content.
@@ -15,6 +19,10 @@ export const mdxComponents: MDXComponents = {
   CommandTabs,
   CheckYourself,
   FileSystemExplorer,
+  ComputerSimulator,
+  ProgramStepper,
+  LocalhostSimulator,
+  Quiz,
 };
 
 export default mdxComponents;

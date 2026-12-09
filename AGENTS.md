@@ -156,6 +156,13 @@ Available globally in any `.mdx` file — no import needed.
 | `<CheckYourself>` | `question`; children = the answer | End-of-section recall. Deliberately unscored. |
 | `<FileSystemExplorer>` | none | Interactive directory tree + terminal. Used on `navigating-the-filesystem` to show what `pwd`, `ls`, `cd` actually do. |
 
+| `<ComputerSimulator />` | none | Schematic open/edit/save/power-loss exercise; no real device access. |
+| `<ProgramStepper />` | none | Fixed program traces and a typo example; never executes source code. |
+| `<LocalhostSimulator />` | none | Fixed request/response simulation; never uses the network. |
+| `<Quiz>` | `title?`, `questions`: typed array of IDs, prompt, options, answerId, explanation and optional reviewHref | Formative self-check with feedback and unlimited retries; no account or score storage. |
+
+The Phase 0 components are staged on the implementation branch. See [Phase 0 preview instructions](docs/phase-0-preview/README.md) before publishing preview lessons. Keep static worked examples and text-only alternatives.
+
 ### When to use `.mdx`
 
 Use it when the page needs **state** — a switcher, a reveal, a score. If the page is prose plus code blocks, plain `.md` is correct and should stay that way.

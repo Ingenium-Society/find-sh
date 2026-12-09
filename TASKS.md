@@ -132,3 +132,14 @@ lineage — different shell language, path syntax, and conventions. Unix gets th
 macOS and Linux are variations on the same thing. Both tracks exist; they are not the same size
 because they are not solving the same size of problem.
 
+
+## 15. Curriculum v3.2 — Phase 0 interactive pilot (review branch)
+
+See [curriculum specification](docs/CURRICULUM_REVISION.md), [learning experience plan](docs/LEARNING_EXPERIENCE_PLAN.md), [sources](docs/SOURCES.md) and [preview instructions](docs/phase-0-preview/README.md).
+
+- [x] Draft four computing lessons, module introduction and checkpoint.
+- [x] Implement initial pure learning models, reusable quiz and three browser-local simulators; reuse existing FileSystemExplorer.
+- [x] Prepare MDX wiring and a guarded local staging script.
+- [ ] Run the repository content check, lint, production build and browser/keyboard tests on staged content before committing tutorial changes.
+- [ ] Compare production transfer and client bundle sizes; confirm no network activity from simulation controls.
+- [ ] Pilot with beginner members, then publish Phase 0 and proceed to streamlined foundations and the web-first track.
