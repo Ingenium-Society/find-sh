@@ -1,7 +1,7 @@
 # find-sh — Curriculum Revision Specification (v3)
 
 **Status:** Proposed — review before implementation  
-**Date:** 2026-12-09 (revision 3.1)  
+**Date:** 2026-12-09 (revision 3.2)  
 **Companions:** [Learning Experience Plan](LEARNING_EXPERIENCE_PLAN.md) · [Official Sources](SOURCES.md)  
 **Audience:** Ingenium Society Software & AI Engineering division  
 **Scope:** Curriculum, content organization, learning outcomes and migration.  
@@ -68,7 +68,7 @@ Independent or club project
 Design -> Build -> Test -> Document -> Share
 ```
 
-Computing fundamentals (Phase 0), engineering foundations and first contribution are the default onboarding path for all members. Afterward a learner chooses a specialization or a suitable project-specific learning path. Neither specialization is a prerequisite for the other.
+Computing fundamentals (Phase 0), engineering foundations and first contribution are the default onboarding path for all members. Afterward a learner chooses a specialization or a suitable project-specific learning path. Neither specialization is a prerequisite for the other. **Initial rollout priority: web development.** After the common path, direct most mentoring and new curriculum development toward the software/web track; retain the existing Python and applied AI lessons as optional reference/elective material for interested or experienced members. AI-assisted development remains optional throughout. Expand the AI track after the web pilot; do not change the division name.
 
 A member joining an existing club project may take the relevant lessons in parallel with contribution work. The reference library is available at any time.
 
@@ -207,7 +207,7 @@ The tracks below are proposed initial defaults. They are not two more compulsory
 | --- | --- | --- | --- |
 | S1 | Programming fundamentals | JavaScript values, functions, conditions, loops, arrays/objects; introduce TypeScript types once useful | Simple task manager or utility |
 | S2 | Web fundamentals | HTML, CSS, basic DOM and events; browser vs server; frontend/backend/database roles | Interactive webpage |
-| S3 | APIs and data | HTTP requests/responses, methods, status codes, JSON, fetch, async/await, error states | Small API-powered dashboard |
+| S3 | APIs and data | HTTP requests/responses, methods, status codes, JSON, fetch, async/await, error states; two short database fundamentals lessons (SQL and NoSQL) | Small API-powered dashboard and a basic data-model/CRUD exercise |
 | S4 | Framework and application development | Choose one of three recommended stacks; components, state, events, routing where applicable, API consumption, persistence and validation as needed | Small working app, with backend integration when relevant |
 | S5 | Test and ship | Test main user flows, document setup, deploy or demonstrate locally | Working app with README and reproducible setup |
 
@@ -223,9 +223,22 @@ Teach the common concepts in S1–S3 only once: HTML, CSS, JavaScript fundamenta
 
 Every guide uses the same small task (e.g. a fictional club task board): scaffold with the official tool, inspect project structure, make a component, update state from an event, fetch/display fixture data, handle loading/error states and build the application. Add a short routing example for SvelteKit/Next.js and link official documentation for routing options in React + Vite rather than mandating another library. Reuse the React fundamentals between S4b and S4c. Do not maintain three copies of S1–S3 or teach every rendering strategy in the core.
 
-Teach the data model and CRUD concept once, with simulated or local data first. Explain the difference between browser-local storage and a database; a browser-only task board does not demonstrate server-side persistence. Learners choosing full-stack projects can extend the common exercise with an API, server-side validation, appropriate persistence and secret handling. The concrete backend/database approach remains a mentor/owner decision. Never embed API secrets in frontend code. Authentication, complex state management, advanced SQL, cloud architecture and design patterns belong in references or project-specific extensions.
+#### Database fundamentals (within S3; two short lessons)
 
-Sources: WEB01–WEB09, EN07–EN08 and LX02 in [SOURCES.md](SOURCES.md). These are member project choices; find-sh itself remains on its existing Next.js stack.
+Teach the database concepts once before the three framework quick-starts. Use the same fictional house-points or club task data in both lessons; no real student records. Suggested scope: two 20–30 minute lessons, not a new compulsory foundation module.
+
+| Lesson | Essential concepts | Practical outcome |
+| --- | --- | --- |
+| S3.DB1 — Relational databases and SQL | Why persistent data matters; database versus a JSON file or browser-local state; tables, rows, columns, schema, primary and foreign keys; CRUD using INSERT, SELECT with WHERE, UPDATE and DELETE; one visual JOIN example | Create/read/update/delete a fictional record, filter results, and explain how two tables relate |
+| S3.DB2 — NoSQL and choosing a data model | NoSQL is a family of non-relational models, not one query language; document collections and JSON-like records (MongoDB example), flexible schema and validation; mention key-value, graph and wide-column models briefly; compare embedding and references | Represent the same fictional data as documents, perform simulated CRUD and explain which model fits a stated project and why |
+
+SQL is a query language, not a database product. SQL-first practice is the recommended beginner default: start with SQLite in a local scratch database or a guided simulation (no account/server required). PostgreSQL is an example of a relational server database for later full-stack projects. MongoDB is an example document database; learners do not need to install it or create a cloud account. SQL and NoSQL both support structured data and relationships; NoSQL does not mean no schema or no validation. Avoid claims that either is always faster, simpler or more scalable.
+
+Show the flow browser -> API/backend -> database -> response. In a browser-only project, simulated or local data is enough for the first exercise, but localStorage is not shared server-side persistence. For full-stack projects, use server-side validation and authorization, parameterized SQL queries, restricted database permissions and environment variables for credentials. Never expose database credentials in frontend code or execute arbitrary learner queries against a shared/live database. Use a disposable practice dataset and a reset action. Avoid ORMs, migrations, indexes, normalization beyond basic relationships, distributed systems and advanced SQL in the introductory lessons.
+
+Learners choosing full-stack projects can extend the task-board exercise with an API and appropriate persistence. The exact production backend/database and hosting remain project-specific mentor/owner decisions. These lessons teach database literacy; **find-sh itself remains database-free and statically generated.**
+
+Sources: WEB01–WEB14, EN07–EN08 and LX02 in [SOURCES.md](SOURCES.md). These are member project choices; find-sh itself remains on its existing Next.js stack.
 
 Illustrative capstone: a club task tracker, event board or small house-points prototype using fictional data. Do not require access to real student records or a paid hosting service.
 
@@ -357,7 +370,7 @@ Use one recommended tool per problem. Avoid unexplained acronyms, giant tool lis
 | 2a. Computing fundamentals MVP | Establish performance baseline, reusable learning primitives, four Phase 0 lessons and initial simulations; pilot with beginners | Learners can explain and demonstrate Phase 0 outcomes; pilot feedback and measurements recorded |
 | 2b. Foundations | Write/assemble guided index and compact required lessons; add platform onboarding and WSL fallback; quizzes and practical checks | A beginner can set up and complete F1–F5 |
 | 3. First contribution | Simplify C1/C2; verify clean-install, fork/branch and PR workflow | A test learner can complete a contribution without language prerequisites |
-| 4. Specializations | Reuse Python/AI lessons, add shared web/API lessons and three framework quick-start guides | Both tracks have minimal runnable projects; no learner must complete all three web paths |
+| 4. Specializations | Prioritize shared web/API/database lessons and three framework quick-start guides; retain existing Python/AI as electives and expand after the web pilot | Web path has a runnable project; AI material remains accessible; no learner must complete all three web paths |
 | 5. Reference and navigation | Label optional material; preserve URLs; assess whether further UI/route changes are needed | Learners can distinguish required vs optional content |
 | 6. Validation and pilot | Review with members; test supported environments and broken links; gather feedback and revise | Checks pass, key flows work, and pilot findings are documented |
 
@@ -368,6 +381,8 @@ Follow the companion learning-experience plan for the finer-grained implementati
 - [ ] Clear start page identifies Phase 0, required onboarding and one elective learning path.
 - [ ] Four computing fundamentals lessons explain the mental model before tooling, with a practical checkpoint.
 - [ ] Three web stack options share S1–S3 and have equivalent small exercises; each learner chooses one.
+- [ ] Two compact database lessons compare relational SQL and document NoSQL with the same fictional dataset, CRUD practice and a model-choice checkpoint; no paid account or live database is required.
+- [ ] The first specialization rollout prioritizes web development; existing Python/AI content remains available as optional material.
 - [ ] Official source register and lesson references are maintained.
 - [ ] Formative quizzes and targeted simulations remain accessible and browser-local; pilot and performance checks satisfy the companion plan.
 - [ ] Windows learners have WSL 2/Ubuntu guidance and a native fallback.
@@ -388,7 +403,7 @@ Follow the companion learning-experience plan for the finer-grained implementati
 The following are proposed defaults, not yet confirmed by an implementation:
 
 - Whether the approximate sixteen-lesson core (plus relevant platform setup) is the right size after the beginner pilot.
-- Which concrete database/backend approach to use for projects that require server-side persistence. The three web stack recommendations are now specified; SvelteKit is the suggested default.
+- Which concrete production database/backend approach to use for projects requiring server-side persistence. SQLite is the suggested local SQL learning tool; PostgreSQL and MongoDB illustrate the two models. The three web stack recommendations are specified; SvelteKit is the suggested default.
 - Whether to keep first rollout paths physically in place (recommended) or approve a later route-preserving reorganization.
 - Which exercises and capstone ideas match the current club projects and member access.
 - Whether the WSL fallback should use native Windows exclusively or also include a school-approved remote/browser environment.
