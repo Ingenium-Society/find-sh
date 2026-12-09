@@ -1,7 +1,8 @@
 # find-sh — Curriculum Revision Specification (v3)
 
 **Status:** Proposed — review before implementation  
-**Date:** 2026-12-09  
+**Date:** 2026-12-09 (revision 3.1)  
+**Companions:** [Learning Experience Plan](LEARNING_EXPERIENCE_PLAN.md) · [Official Sources](SOURCES.md)  
 **Audience:** Ingenium Society Software & AI Engineering division  
 **Scope:** Curriculum, content organization, learning outcomes and migration.  
 **Implementation status:** Not implemented. This document is a proposal, not a description of the current website.
@@ -16,8 +17,9 @@ The goal is not to teach every language, framework or developer tool. The goal i
 
 ### Design principles
 
-- Build first, explain concepts when they help a learner complete a task.
-- Teach one recommended workflow before introducing alternatives.
+- Establish a minimal mental model of computers before expecting coding fluency; then build early and explain concepts through concrete tasks.
+- Use visual explanations, prediction, interaction, immediate feedback and real-world practice. See the [Learning Experience Plan](LEARNING_EXPERIENCE_PLAN.md).
+- Teach one common engineering workflow and shared web fundamentals before offering three bounded stack choices.
 - Distinguish required lessons from optional reference material.
 - Give every module a concrete artifact or demonstrable outcome.
 - Allow learners to skip lessons when they can demonstrate the outcome.
@@ -46,6 +48,9 @@ The site uses Next.js App Router, TypeScript, static generation, Markdown and MD
 START
   |
   v
+Phase 0: how computers and programs work
+  |
+  v
 Foundation: one shared engineering workflow
   |
   v
@@ -63,15 +68,32 @@ Independent or club project
 Design -> Build -> Test -> Document -> Share
 ```
 
-The foundations and first contribution are the default onboarding path for all members. Afterward a learner chooses a specialization or a suitable project-specific learning path. Neither specialization is a prerequisite for the other.
+Computing fundamentals (Phase 0), engineering foundations and first contribution are the default onboarding path for all members. Afterward a learner chooses a specialization or a suitable project-specific learning path. Neither specialization is a prerequisite for the other.
 
 A member joining an existing club project may take the relevant lessons in parallel with contribution work. The reference library is available at any time.
 
 ### Target size and pacing
 
-The required path should consist of approximately **10 short foundation lessons (two per module) and two first-contribution lessons**, plus only the operating-system setup relevant to the learner. This is a proposed content budget, not a fixed limit: split or combine pages where clarity warrants it.
+The required path should consist of approximately **16 short lessons: four computing fundamentals, ten engineering foundations and two first-contribution lessons**, plus only the operating-system setup relevant to the learner. Learners who demonstrate an outcome may skip its lesson. This is a proposed content budget, not a fixed limit: split or combine pages where clarity warrants it.
 
 Each lesson should have one main task, usually achievable in 15–40 minutes after setup. Installation or access issues can take longer. Members need not advance together or finish the entire library before starting a project.
+
+## 3.1 Phase 0 — Computing Fundamentals (required)
+
+Assume no coding experience and no technical vocabulary. Before installing tools, learners need a small, usable mental model of what their computer does. These four lessons establish that model without creating a full computer science prerequisite.
+
+| ID | Lesson | Essential concepts | Observable outcome |
+| --- | --- | --- | --- |
+| 0.1 | What is a computer? | Input/output, CPU, RAM, persistent storage, hardware vs software, bits/bytes as units of information | Identify these components on a real device; predict what happens to saved and unsaved work after power loss, accounting for autosave |
+| 0.2 | What is an operating system? | OS vs application, files and folders, stored programs vs running processes, GUI vs CLI | Locate and open a file; identify the OS and observe a running application; explain file vs process |
+| 0.3 | How does code become a program? | Instructions, source code, runtime/compiler/interpreter as conceptual roles, values, input/output, state and errors | Step through a tiny curated program, predict output, explain and correct a simple error |
+| 0.4 | How computers communicate | Network vs internet vs web, client/server, URL, request/response, localhost and port at a conceptual level | Trace a browser request; predict what changes when a local server starts or stops |
+
+Use a schematic computer simulator, curated program stepper, existing filesystem explorer and localhost simulator as the initial interactive experiences. Each lesson must still work as text plus a diagram or worked example. Label models as simplified; do not execute arbitrary code. Teach binary conversion, logic gates, CPU internals, assembly, detailed networking and OS internals only as optional references or later project needs. Actual shell commands start in F1/F2; HTTP details belong in S3/A3.
+
+**Phase 0 checkpoint:** Explain in plain language where a file lives, how a running program uses memory, what an OS does and why a browser needs a reachable server. Demonstrate the concepts using a real device or mentor-approved equivalent. Use a short post-module quiz with explanatory feedback, but do not gate navigation on quiz scores.
+
+Sources: CF01–CF05 and LX01 in [SOURCES.md](SOURCES.md). The [Learning Experience Plan](LEARNING_EXPERIENCE_PLAN.md) defines assessment and simulator implementation details.
 
 ## 4. Phase A — Engineering Foundations (required)
 
@@ -186,10 +208,24 @@ The tracks below are proposed initial defaults. They are not two more compulsory
 | S1 | Programming fundamentals | JavaScript values, functions, conditions, loops, arrays/objects; introduce TypeScript types once useful | Simple task manager or utility |
 | S2 | Web fundamentals | HTML, CSS, basic DOM and events; browser vs server; frontend/backend/database roles | Interactive webpage |
 | S3 | APIs and data | HTTP requests/responses, methods, status codes, JSON, fetch, async/await, error states | Small API-powered dashboard |
-| S4 | Full-stack application | One selected TypeScript framework, routes, server logic, persistence, CRUD, basic input validation and secret handling | Small persistent app |
+| S4 | Framework and application development | Choose one of three recommended stacks; components, state, events, routing where applicable, API consumption, persistence and validation as needed | Small working app, with backend integration when relevant |
 | S5 | Test and ship | Test main user flows, document setup, deploy or demonstrate locally | Working app with README and reproducible setup |
 
-Teach one framework and one database approach in the first iteration. The framework and database selection remains a mentor/owner decision; do not introduce competing stacks before basic web architecture is understood. Authentication, complex state management, advanced SQL, cloud architecture and design patterns belong in references or project-specific extensions.
+#### Three recommended web development stacks
+
+Teach the common concepts in S1–S3 only once: HTML, CSS, JavaScript fundamentals, TypeScript basics, DOM, browser/server/database architecture, HTTP and JSON. Then offer three compact S4 quick-start guides. Members choose **one**, not all three. SvelteKit is the suggested general beginner default; Next.js is the natural option for members contributing to the find-sh application itself. React + Vite is the frontend-focused option.
+
+| Path | Recommended for | Scope and limitations |
+| --- | --- | --- |
+| S4a — Svelte + SvelteKit | Beginners and general web/full-stack projects | Svelte UI, SvelteKit routing and server functionality when needed; SvelteKit uses Vite internally |
+| S4b — React + Vite | Interactive frontend projects and learning React | React components, JSX/TSX, state and events; Vite is a development/build tool, not a UI framework or backend. Use a fixture or existing API initially; a separate backend is needed for server logic |
+| S4c — React + Next.js | Full-stack applications and contributors to find-sh | App Router, React, routing and client/server boundaries; introduce server capabilities only when needed. Static hosting has feature limitations |
+
+Every guide uses the same small task (e.g. a fictional club task board): scaffold with the official tool, inspect project structure, make a component, update state from an event, fetch/display fixture data, handle loading/error states and build the application. Add a short routing example for SvelteKit/Next.js and link official documentation for routing options in React + Vite rather than mandating another library. Reuse the React fundamentals between S4b and S4c. Do not maintain three copies of S1–S3 or teach every rendering strategy in the core.
+
+Teach the data model and CRUD concept once, with simulated or local data first. Explain the difference between browser-local storage and a database; a browser-only task board does not demonstrate server-side persistence. Learners choosing full-stack projects can extend the common exercise with an API, server-side validation, appropriate persistence and secret handling. The concrete backend/database approach remains a mentor/owner decision. Never embed API secrets in frontend code. Authentication, complex state management, advanced SQL, cloud architecture and design patterns belong in references or project-specific extensions.
+
+Sources: WEB01–WEB09, EN07–EN08 and LX02 in [SOURCES.md](SOURCES.md). These are member project choices; find-sh itself remains on its existing Next.js stack.
 
 Illustrative capstone: a club task tracker, event board or small house-points prototype using fictional data. Do not require access to real student records or a paid hosting service.
 
@@ -213,13 +249,18 @@ An independent or team project is the primary evidence of learning, not page vie
 
 | Checkpoint | Evidence |
 | --- | --- |
+| Computing literacy | Explains hardware, OS, files/processes, program execution and simple client/server behavior |
 | Foundation | Working development environment, command fluency and basic debugging |
 | Contributor | A reviewed or reviewable PR with verification and an explanation |
 | Developer | A small program/application that solves a defined problem and can be run independently |
 | Engineer | A tested project with clear problem, design, implementation, documented setup and known limitations |
 | Collaborator | Meaningful contribution to a team project with communication and review evidence |
 
-The last two checkpoints can overlap: members do not need to wait until they are advanced developers to collaborate. Mentors may check these outcomes in short demos or by reviewing repository artifacts. Do not build a tracking system for this revision; record evidence using existing club processes.
+The last two checkpoints can overlap: members do not need to wait until they are advanced developers to collaborate. Mentors may check these outcomes in short demos or by reviewing repository artifacts. Record official competency evidence using existing club processes. Optional browser-local learning progress is not an official club record; no accounts, synchronization or backend.
+
+### Assessment and interaction
+
+Use unscored in-lesson knowledge checks (one or two questions), a post-module quiz (about five to eight scenario-based items, feedback and unlimited retries), and one practical checkpoint. A proposed non-blocking mastery target is 80% (round required correct answers upward); no quiz score substitutes for a demonstration. Avoid rankings and formal exam pressure. Use diagrams, prediction and targeted interaction for abstract concepts. Browser-local progress is optional after the MVP. The [Learning Experience Plan](LEARNING_EXPERIENCE_PLAN.md) defines the component priorities, accessibility, privacy, performance budgets and pilot criteria.
 
 Suggested project submission: problem statement, scope, working demo or runnable commands, source repository, README, verification results, limitations and short reflection. During holidays, a member may complete smaller milestones independently and ask for help when blocked.
 
@@ -237,7 +278,7 @@ Existing material should be reused before writing new pages. Classify each curre
 | First Project | Retain and simplify; integrate troubleshooting into F5/C1/C2 |
 | Python | Reuse in A1/A2; maintain error handling and files/JSON |
 | AI Engineering | Move introductory material to A4/A5; make streaming, embeddings/RAG and deeper evaluation optional |
-| New material | Development environment, general API fundamentals, web architecture, JavaScript/TypeScript, full-stack and project assessment |
+| New material | Computing fundamentals, development environment, general API fundamentals, web architecture, JavaScript/TypeScript, three bounded web quick-starts, and project assessment |
 
 Consolidating means creating a concise guided entry point and linking to deeper pages. It does not mean deleting all detailed lessons or duplicating explanations.
 
@@ -246,6 +287,11 @@ Consolidating means creating a concise guided entry point and linking to deeper 
 ```text
 content/
   index.md
+  computing-fundamentals/
+    computer-hardware.md
+    operating-systems.md
+    program-execution.md
+    communication.md
   foundations/
     development-environment/
       windows-wsl/
@@ -260,7 +306,10 @@ content/
     programming/
     web-fundamentals/
     apis-and-data/
-    fullstack/
+    application-development/
+      sveltekit/
+      react-vite/
+      nextjs/
     deployment/
   ai-engineering/
     python/
@@ -292,6 +341,8 @@ Preserve the requirements in `AGENTS.md` until the revision is approved and the 
 4. Expected result and one common failure/recovery example.
 5. A checkpoint with evidence a learner can demonstrate.
 6. A clear next step and links to optional deeper material.
+7. A References & Further Reading section with relevant official sources from [SOURCES.md](SOURCES.md); original explanations and visuals, not copied curricula.
+8. For abstract concepts, a labeled diagram or purposeful simulation with a text equivalent; post-module quizzes and practical checkpoints as defined in the companion plan.
 
 Use existing `title`, `category`, `difficulty`, `updatedAt` and `order` frontmatter. No new required schema fields without a separately reviewed proposal. Use absolute internal tutorial links and maintain coherent sequencing. Plain Markdown is the default; MDX is reserved for genuine interactivity, such as existing command tabs and checks. Do not add new dependencies for this revision without approval. Review executable MDX changes.
 
@@ -301,19 +352,24 @@ Use one recommended tool per problem. Avoid unexplained acronyms, giant tool lis
 
 | Stage | Work | Exit criterion |
 | --- | --- | --- |
-| 0. Approve the spec | Review learning goals, mandatory scope, WSL default and track decisions | Owner approves or requests changes |
+| 0. Approve the spec | Review Phase 0, mandatory scope, WSL default, three web stacks, assessment and the source register | Owner approves or requests changes |
 | 1. Inventory and map | Catalog existing files, routes, links and classifications; identify pages to reuse and gaps | Reviewed mapping; no accidental deletions or route breaks |
-| 2. Foundations | Write/assemble guided index and compact required lessons; add platform onboarding and WSL fallback | A beginner can set up and complete F1–F5 |
+| 2a. Computing fundamentals MVP | Establish performance baseline, reusable learning primitives, four Phase 0 lessons and initial simulations; pilot with beginners | Learners can explain and demonstrate Phase 0 outcomes; pilot feedback and measurements recorded |
+| 2b. Foundations | Write/assemble guided index and compact required lessons; add platform onboarding and WSL fallback; quizzes and practical checks | A beginner can set up and complete F1–F5 |
 | 3. First contribution | Simplify C1/C2; verify clean-install, fork/branch and PR workflow | A test learner can complete a contribution without language prerequisites |
-| 4. Specializations | Reuse Python/AI lessons, add the web track and common API material | Both tracks have a minimal runnable project and optional references |
+| 4. Specializations | Reuse Python/AI lessons, add shared web/API lessons and three framework quick-start guides | Both tracks have minimal runnable projects; no learner must complete all three web paths |
 | 5. Reference and navigation | Label optional material; preserve URLs; assess whether further UI/route changes are needed | Learners can distinguish required vs optional content |
 | 6. Validation and pilot | Review with members; test supported environments and broken links; gather feedback and revise | Checks pass, key flows work, and pilot findings are documented |
 
-After approval, update `AGENTS.md`, `TASKS.md` and `README.md` to reflect the real implemented state. Do not claim new lessons are published before they are.
+Follow the companion learning-experience plan for the finer-grained implementation gates. After approval, update `AGENTS.md`, `TASKS.md` and `README.md` to reflect the real implemented state. Do not claim new lessons are published before they are.
 
 ### Release acceptance criteria
 
-- [ ] Clear start page identifies required onboarding and one elective learning path.
+- [ ] Clear start page identifies Phase 0, required onboarding and one elective learning path.
+- [ ] Four computing fundamentals lessons explain the mental model before tooling, with a practical checkpoint.
+- [ ] Three web stack options share S1–S3 and have equivalent small exercises; each learner chooses one.
+- [ ] Official source register and lesson references are maintained.
+- [ ] Formative quizzes and targeted simulations remain accessible and browser-local; pilot and performance checks satisfy the companion plan.
 - [ ] Windows learners have WSL 2/Ubuntu guidance and a native fallback.
 - [ ] macOS and Linux learners do not need to follow Windows instructions.
 - [ ] Required path is visibly shorter than the current seven-section curriculum.
@@ -331,13 +387,15 @@ After approval, update `AGENTS.md`, `TASKS.md` and `README.md` to reflect the re
 
 The following are proposed defaults, not yet confirmed by an implementation:
 
-- Whether the approximate twelve-lesson core (plus relevant platform setup) is the right size.
-- Which single TypeScript full-stack framework and database approach to teach.
+- Whether the approximate sixteen-lesson core (plus relevant platform setup) is the right size after the beginner pilot.
+- Which concrete database/backend approach to use for projects that require server-side persistence. The three web stack recommendations are now specified; SvelteKit is the suggested default.
 - Whether to keep first rollout paths physically in place (recommended) or approve a later route-preserving reorganization.
 - Which exercises and capstone ideas match the current club projects and member access.
 - Whether the WSL fallback should use native Windows exclusively or also include a school-approved remote/browser environment.
 
 ## 13. Source references
+
+The [official source register](SOURCES.md) is the central external bibliography. The [Learning Experience Plan](LEARNING_EXPERIENCE_PLAN.md) is the companion for interactive learning and assessment. Internal baseline references follow.
 
 - [Current README](../README.md)
 - [Current architecture and authoring constraints](../AGENTS.md)
