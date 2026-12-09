@@ -53,7 +53,12 @@ This register records authoritative sources checked through official publisher p
 | WEB06 | [Vite project — Getting Started](https://vite.dev/guide/) | Maintainer documentation | S4b: dev server, React/TypeScript template, build and static hosting. Vite is a build tool, not a UI framework or backend. |
 | WEB07 | [React project — Quick Start](https://react.dev/learn) | Maintainer tutorial | S4b/S4c: JSX, components, state and events; shared by React-based options. |
 | WEB08 | [Next.js — Learn Next.js](https://nextjs.org/learn) | Maintainer tutorial | S4c: React foundations, App Router dashboard course; use only relevant chapters, not a second complete curriculum. |
-| WEB09 | [SQLite project — Appropriate Uses for SQLite](https://sqlite.org/whentouse.html) | Maintainer documentation | S4/S5 optional database selection: distinguish local embedded storage from client/server persistence; no database decision has been made. |
+| WEB09 | [SQLite project — Appropriate Uses for SQLite](https://sqlite.org/whentouse.html) | Maintainer documentation | S3 database fundamentals: distinguish local embedded storage from client/server persistence; production stack remains project-specific. |
+| WEB10 | [SQLite project — SQLite In 5 Minutes Or Less](https://www.sqlite.org/quickstart.html) | Maintainer tutorial | S3: optional local SQL exercise, no database server or hosted account required. |
+| WEB11 | [PostgreSQL — The SQL Language tutorial](https://www.postgresql.org/docs/current/tutorial-sql.html) | Maintainer tutorial | S3: relational tables, basic SQL queries, inserting/updating/deleting records and joins. |
+| WEB12 | [MongoDB — Data Modeling in MongoDB](https://www.mongodb.com/docs/manual/data-modeling/) | Maintainer documentation | S3: document collections, flexible schemas, embedded or referenced relationships and schema validation. |
+| WEB13 | [MongoDB — MongoDB CRUD Operations](https://www.mongodb.com/docs/manual/crud/) | Maintainer documentation | S3: document creation, queries, updates and deletion; source for the simulated document exercise. |
+| WEB14 | [MongoDB — What Is NoSQL?](https://www.mongodb.com/resources/basics/databases/nosql-explained) | Vendor educational guide | S3: overview of document, key-value, wide-column and graph models. Use for taxonomy, not vendor performance comparisons. |
 
 ## Python and applied AI (A1–A5)
 
@@ -83,10 +88,10 @@ This register records authoritative sources checked through official publisher p
 ## Cross-reference and open items
 
 - Phase 0: CF01–CF05. Engineering foundation and first contribution: EN01–EN10, CF05 and LX01.
-- Shared web learning: WEB01–WEB03, EN07–EN08. SvelteKit path: WEB04–WEB05; React + Vite path: WEB06–WEB07; Next.js path: WEB07–WEB08, LX02. Database reference WEB09 is optional pending selection.
+- Shared web learning: WEB01–WEB03, EN07–EN08. SvelteKit path: WEB04–WEB05; React + Vite path: WEB06–WEB07; Next.js path: WEB07–WEB08, LX02. Database fundamentals: WEB09–WEB14 (checked 2026-12-09); SQL-first local practice and document-model comparison, not a requirement to deploy both engines.
 - Python / AI: EN09, AI01–AI05, WEB03 and EN10. Provider-neutral concepts and fixture-based exercises come before provider examples.
 - Assessment, accessibility, client-side interactivity and hosting: LX01–LX10.
-- Before publishing specific macOS/PowerShell setup, terminal and editor troubleshooting, additional provider examples or database lessons, verify exact platform/version references and add the corresponding links. No concrete database or backend stack is chosen yet.
+- Before publishing specific macOS/PowerShell setup, terminal and editor troubleshooting, additional provider examples or database lessons, verify exact platform/version references and add the corresponding links. SQLite is the suggested local SQL learning tool; PostgreSQL and MongoDB are illustrative relational and document database examples. The production database/backend stack remains project-specific.
 - The completed Deep Research report was not available in this chat. This register was compiled independently from the retrieved official pages, rather than claiming to reproduce that report.
 
 ## Internal sources
