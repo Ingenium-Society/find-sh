@@ -1,7 +1,7 @@
 # find-sh — Interactive Learning Experience Plan
 
 **Status:** Proposed; no implementation authorized by this document  
-**Date:** 2026-12-09 (revision 3.1)  
+**Date:** 2026-12-09 (revision 3.2)  
 **Companions:** [Curriculum Revision Specification](CURRICULUM_REVISION.md) · [Official Sources](SOURCES.md)  
 **Audience:** Absolute beginners in the Ingenium Society Software & AI Engineering division
 
@@ -44,7 +44,7 @@ The companion curriculum now specifies a required four-lesson Phase 0, subject t
 
 Teach deeper networking and HTTP details in the specialization; WSL installation follows in platform onboarding. Introduce binary through an optional small bit-toggle exercise rather than requiring arithmetic conversions, logic gates or assembly. Do not require programming fluency before this phase. Learners who demonstrate the checkpoint may skip the guided lessons.
 
-The revised mandatory sequence is Phase 0 → Engineering Foundations → First Contribution (approximately 16 short core lessons plus the relevant OS setup). Preserve the two specialization paths from the main spec; the web specialization offers one choice among SvelteKit, React + Vite, and React + Next.js after shared fundamentals.
+The revised mandatory sequence is Phase 0 → Engineering Foundations → First Contribution (approximately 16 short core lessons plus the relevant OS setup). Preserve the two specialization paths from the main spec; prioritize the web specialization for the initial rollout and retain Python/AI as an elective. Web learners choose one among SvelteKit, React + Vite, and React + Next.js after shared fundamentals.
 
 ## 4. Visualization and simulation backlog
 
@@ -60,7 +60,7 @@ Build only the first four MVP experiences initially (including the existing file
 | V06 | Dependency visualizer | See source files, runtime, dependency manifest, installed packages and lockfile; explain install vs run | Project fundamentals | Next |
 | V07 | Git history | Stage, commit, branch and switch in a small simulated history; explain local vs remote | Git fundamentals | Next |
 | V08 | API request playground | Select method, payload and fixture; observe status, response and error handling | Both specialization tracks | Later |
-| V09 | Database explorer | Simulated CRUD with an in-memory table and input validation; inspect how rows change | Software engineering | Later |
+| V09 | Database explorer | Toggle relational tables and JSON-like documents using the same fictional house-points/task dataset; create, read, update and delete records, inspect relationships and filtered results | S3.DB1–DB2 | Web rollout (after fundamentals MVP/pilot) |
 | V10 | AI output and validation | Choose a prompt and fixture, see valid/invalid structured output and repair with validation | AI engineering | Later |
 | V11 | Binary explorer | Toggle eight bits; view numeric representation and simple storage examples | Optional reference | Later |
 
@@ -68,7 +68,7 @@ Each simulation must have labeled controls, a reset action, meaningful feedback,
 
 ### Shared web learning, not three simulation libraries
 
-Use the same framework-neutral program stepper, localhost model, HTTP playground and data/CRUD model for all web learners. Each framework quick-start uses the same small fictional task-board exercise and equivalent outcomes (component, state, event, fixture/API data, loading/error state, build). Show short annotated Svelte and JSX/TSX examples in the respective quick-start, not a separate simulator per framework. Reuse React guidance for Vite and Next.js. Explain that Vite is tooling, Svelte/React provide UI, and SvelteKit/Next.js can provide application and server capabilities. React + Vite learners may complete a frontend-only project; a separate backend is necessary for server logic. Database selection is deferred. These choices do not change the technology used to implement find-sh.
+Use the same framework-neutral program stepper, localhost model, HTTP playground and data/CRUD model for all web learners. Each framework quick-start uses the same small fictional task-board exercise and equivalent outcomes (component, state, event, fixture/API data, loading/error state, build). Show short annotated Svelte and JSX/TSX examples in the respective quick-start, not a separate simulator per framework. Reuse React guidance for Vite and Next.js. Explain that Vite is tooling, Svelte/React provide UI, and SvelteKit/Next.js can provide application and server capabilities. React + Vite learners may complete a frontend-only project; a separate backend is necessary for server logic. Use V09 for two brief shared database lessons: SQL-first practice with curated INSERT/SELECT/UPDATE/DELETE examples (SQLite is an optional local exercise), followed by document-model CRUD and a simple model-choice question. Render a small relationship diagram and a JSON-like document view; a safe in-memory fixture and fixed controls simulate the queries, with a reset button and text alternative. Show what is simplified, validate inputs, and perform no arbitrary query execution, network requests, real database access or student-data collection. PostgreSQL and MongoDB are illustrative examples; production database selection is deferred. These choices do not change the technology used to implement find-sh.
 
 ## 5. Assessment design
 
@@ -164,7 +164,7 @@ Vercel's documentation lists Hobby fair-use guidelines of up to 100 GB Fast Data
 | 3 — Fundamentals MVP | Four short Phase 0 lessons; V01/V02/V04 plus reuse V03; one post-module quiz and one practical checkpoint | Learner can predict, explain and demonstrate core concepts |
 | 4 — Pilot | Ask 3–5 volunteer beginners (proposed sample) to try core lessons, quizzes and real tasks; observe confusion and device performance | Feedback addressed; acceptable network/JS cost; no broken routes |
 | 5 — Expand selectively | WSL, terminal, project fundamentals, Git and first contribution; add module quizzes; optional local progress | Each new component has a clear learning purpose and fits budget |
-| 6 — Specialization experiences | Shared web/API concepts, three compact web quick-starts with a common exercise, database and AI fixture simulations, targeted quizzes and practical projects | Both specializations remain independent; web learners choose one stack; no paid services required |
+| 6 — Specialization experiences | Prioritize shared web/API concepts, V09 SQL/NoSQL model and CRUD exercise, three compact web quick-starts, targeted quizzes and projects; preserve existing AI content and expand AI simulations later | Web learners choose one stack; SQL and document models are understood without a live database; no paid services required |
 | 7 — Release and review | Validate routes, document component contracts, run checks, review actual Vercel usage | Owner approves release; monitor and iterate using ordinary club feedback |
 
 The roadmap is gated by results rather than fixed deadlines. Do not implement the full backlog before testing the fundamentals MVP.
@@ -202,7 +202,7 @@ These implementation references were checked via web search on 2026-12-09. The c
 ## 13. Decisions for review
 
 - The proposed four-lesson Phase 0 and four MVP experiences, including reuse of FileSystemExplorer; validate scope through the pilot.
-- Three compact web quick-starts sharing transferable concepts and simulation components; concrete backend/database selection remains open.
+- Web-first rollout and three compact web quick-starts sharing transferable concepts and simulation components; SQL-first database literacy plus a short NoSQL comparison; concrete production backend/database selection remains open.
 - Five to eight quiz questions per module and a non-blocking 80% self-check target.
 - Optional local progress only after the MVP; no accounts or shared scoring.
 - Proposed JavaScript budgets and pilot sample, subject to actual measurement.
