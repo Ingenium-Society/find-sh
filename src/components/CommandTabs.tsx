@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 
 interface CommandTabsProps {
   /** Label shown above the tabs, e.g. "Activate the environment" */
@@ -12,7 +12,25 @@ interface CommandTabsProps {
   windowsNote?: string;
 }
 
-const PLATFORM_LABEL: Record<string, string> = {
+type Platform = 'mac' | 'linux' | 'windows';
+
+// The user agent is effectively constant for the lifetime of a page. There
+// are no change events to subscribe to. React reads the browser snapshot
+// after hydration, while SSR and the first hydration render both use null.
+function subscribeToPlatform() {
+  return () => undefined;
+}
+
+function getBrowserPlatform(): Platform {
+  const ua = navigator.userAgent;
+  return /Windows/i.test(ua) ? 'windows' : /Mac OS X|Macintosh/i.test(ua) ? 'mac' : 'linux';
+}
+
+function getServerPlatform(): null {
+  return null;
+}
+
+const PLATFORM_LABEL: Record<Platform, string> = {
   mac: 'macOS',
   linux: 'Linux',
   windows: 'Windows',
@@ -55,17 +73,17 @@ export default function CommandTabs({
     (p) => p === 'windows' ? Boolean(windows || windowsNote) : Boolean({ mac, linux }[p])
   );
 
-  const [active, setActive] = useState<string>(available[0] ?? 'mac');
+  const detected = useSyncExternalStore(subscribeToPlatform, getBrowserPlatform, getServerPlatform);
+  const [selected, setSelected] = useState<Platform | null>(null);
 
-  // Prefer the platform the reader is actually on, once we can tell.
-  useEffect(() => {
-    const ua = navigator.userAgent;
-    const detected = /Windows/i.test(ua) ? 'windows' : /Mac OS X|Macintosh/i.test(ua) ? 'mac' : 'linux';
-    if (available.includes(detected as (typeof available)[number])) setActive(detected);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  // Derive the active tab from the explicit choice, browser platform, or
+  // deterministic fallback; never mirror the detected value into state.
+  const active =
+    selected !== null && available.includes(selected) ? selected :
+    detected !== null && available.includes(detected) ? detected :
+    available[0] ?? 'mac';
 
-  const commands: Record<string, string | undefined> = { mac, linux, windows };
+  const commands: Record<Platform, string | undefined> = { mac, linux, windows };
   const current = commands[active];
 
   return (
@@ -80,7 +98,8 @@ export default function CommandTabs({
             <button
               key={p}
               type="button"
-              onClick={() => setActive(p)}
+              onClick={() => setSelected(p)}
+              aria-pressed={active === p}
               className={`-mb-px rounded-t border-b-2 px-3 py-1.5 text-xs font-medium transition-colors ${
                 active === p
                   ? 'border-blue-500 text-blue-700 dark:text-blue-300'
