@@ -1,0 +1,75 @@
+name: Phase 0 pilot validation
+
+# Review branch only. No deploy, release, or write credentials.
+on:
+  push:
+    branches: ['feat/phase0-learning']
+  pull_request:
+    branches: ['main']
+    paths:
+      - 'src/components/learning/**'
+      - 'src/lib/learning/**'
+      - 'docs/phase-0-preview/**'
+      - 'scripts/stage-phase0.mjs'
+      - 'scripts/phase0-models.test.mjs'
+      - '.github/workflows/phase0-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Test learning models
+        run: node --experimental-strip-types --test scripts/phase0-models.test.mjs
+      - name: Stage unpublished pilot in runner
+        run: |
+          if [ ! -d content/computing-fundamentals ]; then
+            node scripts/stage-phase0.mjs
+          fi
+      - name: Validate frontmatter, routes, and MDX
+        run: npm run check:content
+      - name: Lint
+        run: npm run lint
+      - name: Build production website
+        run: npm run build
+      - name: Smoke test pilot routes and actual component markup
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start -- --port 3100 > /tmp/find-sh-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/find-sh-server.log' EXIT
+          for attempt in $(seq 1 45); do
+            if curl --fail --silent http://localhost:3100/tutorials > /tmp/find-sh-home.html; then break; fi
+            sleep 1
+          done
+          check_route() {
+            local route="$1" expected="$2"
+            curl --fail --silent --show-error "http://localhost:3100/tutorials/$route" > /tmp/find-sh-page.html
+            grep -Fq "$expected" /tmp/find-sh-page.html
+            echo "OK $route"
+          }
+          check_route computing-fundamentals 'Computing Fundamentals'
+          check_route computing-fundamentals/computer-hardware 'Computer simulator'
+          check_route computing-fundamentals/operating-systems 'You are here'
+          check_route computing-fundamentals/program-execution 'Program stepper'
+          check_route computing-fundamentals/communication 'Localhost simulator'
+          check_route computing-fundamentals/checkpoint 'Check answers'
+          check_route terminal-basics 'Terminal Basics'
+          check_route first-project 'Your First Project'
+          curl --fail --silent --show-error http://localhost:3100/tutorials > /tmp/find-sh-home.html
+          grep -Fq '/tutorials/computing-fundamentals' /tmp/find-sh-home.html
