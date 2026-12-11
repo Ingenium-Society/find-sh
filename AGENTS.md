@@ -158,9 +158,11 @@ Available globally in any `.mdx` file — no import needed.
 | `<ComputerSimulator />` | none | Schematic open/edit/save/power-loss exercise; no real device access. |
 | `<ProgramStepper />` | none | Fixed program traces and a typo example; never executes source code. |
 | `<LocalhostSimulator />` | none | Fixed request/response simulation; never uses the network. |
-| `<Quiz>` | `title?`, `questions`: typed array of IDs, prompt, options, answerId, explanation and optional reviewHref | Formative self-check with feedback and unlimited retries; no account or score storage. |
+| `<Quiz>` | `title?`, `questionsJson`: literal JSON string encoding an array of IDs, prompt, options, answerId, explanation and optional reviewHref | Formative self-check with feedback and unlimited retries; no account or score storage. |
 
 The Phase 0 components are staged on the implementation branch. See [Phase 0 preview instructions](docs/phase-0-preview/README.md) before publishing preview lessons. Keep static worked examples and text-only alternatives.
+
+`next-mdx-remote` v6 blocks JavaScript expressions in MDX by default, including array/object JSX attributes. Keep this protection enabled. Pass quiz data as a quoted JSON string (`questionsJson='[...]'`), never `questions={[...]}`. Escape ampersands and the enclosing quote with HTML entities; the component validates decoded JSON before grading. Run the MDX regression test in `scripts/phase0-mdx.test.mjs` alongside the content check.
 
 ### When to use `.mdx`
 

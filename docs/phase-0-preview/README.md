@@ -8,7 +8,7 @@ Use Node 22 LTS or a compatible newer supported Node version. With a clean check
 
 ```bash
 npm ci
-node --experimental-strip-types --test scripts/phase0-models.test.mjs
+node --experimental-strip-types --test scripts/phase0-models.test.mjs scripts/phase0-mdx.test.mjs
 node scripts/stage-phase0.mjs
 npm run check:content
 npm run lint
@@ -34,3 +34,7 @@ Open http://localhost:3000/tutorials/computing-fundamentals. The staging script 
 22 direct deterministic model assertions passed during authoring, including validation of the six actual quiz questions. All six test cases in the repository's Node model test file also passed on Node 22.16, and the pure TypeScript models passed strict no-emit type checking with TypeScript 5.8.3. Both local test copies were checked against their committed Git blob hashes before running. These are model-level checks, not React/MDX integration tests. GitHub/npm DNS access was unavailable in the authoring runtime, so the Next.js dependency install, actual MDX compiler, lint, production build, UI/browser tests and performance baseline have not been run. Do not merge or publish before they pass.
 
 There are no new dependencies, API calls, server-side execution, database, auth or localStorage in this MVP. Interactive state is temporary and no member data is collected. The source register and Phase 0 draft lesson references remain applicable. The later web-first rollout, WSL onboarding and SQL/NoSQL lessons are not implemented here.
+
+## Quiz data compatibility
+
+The first CI build revealed that next-mdx-remote v6 removes expression-valued JSX attributes, so the checkpoint's original `questions={...}` prop was absent during prerendering. The fix uses a literal `questionsJson` attribute, validated JSON decoding, and a real compileMDX regression test. MDX JavaScript blocking remains enabled; no dependency or compiler setting has changed. The new CI result is required before publishing the pilot.

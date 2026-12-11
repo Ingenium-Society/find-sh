@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { computerInitial, computerNext, programTrace, requestResult, quizIssues, gradeQuiz } from '../src/lib/learning/models.ts';
+import { computerInitial, computerNext, programTrace, requestResult, quizIssues, gradeQuiz, parseQuizQuestions } from '../src/lib/learning/models.ts';
 
 test('computer preserves saved data across simulated power loss and reset', () => {
   let state = computerNext(computerInitial(), 'open');
@@ -51,4 +51,20 @@ test('quiz requires all answers and uses a rounded-up, non-blocking 80% target',
   const answers = Object.fromEntries(questions.map((q,i) => [q.id, i === 0 ? 'b' : 'a']));
   assert.deepEqual(gradeQuiz(questions, answers), {complete:true, correct:5, needed:5, total:6, mastered:true});
   assert.equal(gradeQuiz(questions, {...answers, q1:'b'}).mastered, false);
+});
+
+test('quiz literal JSON decoder rejects missing, malformed and unsafe data', () => {
+  assert.deepEqual(parseQuizQuestions(JSON.stringify(questions)), questions);
+  for (const input of [
+    undefined, null, questions, '', '{', 'null', '{}', '[]',
+    '[null]', '[{}]', '[{"id":1}]',
+    JSON.stringify([{...questions[0], options:null}]),
+    JSON.stringify([{...questions[0], options:[null]}]),
+    JSON.stringify([{...questions[0], answerId:'missing'}]),
+    JSON.stringify([questions[0], questions[0]]),
+    JSON.stringify([{...questions[0], reviewHref:'javascript:alert(1)'}]),
+    JSON.stringify([{...questions[0], reviewHref:'//example.com'}]),
+  ]) assert.equal(parseQuizQuestions(input), null);
+  const local = [{...questions[0], reviewHref:'/tutorials/computing-fundamentals'}];
+  assert.deepEqual(parseQuizQuestions(JSON.stringify(local)), local);
 });

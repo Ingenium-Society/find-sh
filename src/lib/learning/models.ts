@@ -47,3 +47,42 @@ export function requestResult(running: boolean, port: number, path: string): Req
 export function quizIssues(questions: readonly QuizQuestion[]): string[]{const issues=[];const ids=new Set();for(const q of questions){if(!q.id.trim()||ids.has(q.id))issues.push('Duplicate or empty question ID');ids.add(q.id);if(!q.prompt.trim()||!q.explanation.trim())issues.push('Missing prompt or explanation: '+q.id);if(q.options.length<2)issues.push('Too few options: '+q.id);const optionIds=new Set();for(const o of q.options){if(!o.id.trim()||!o.label.trim()||optionIds.has(o.id))issues.push('Invalid option: '+q.id);optionIds.add(o.id)}if(!optionIds.has(q.answerId))issues.push('Invalid answer ID: '+q.id)}if(!questions.length)issues.push('No questions');return issues}
 
 export function gradeQuiz(questions: readonly QuizQuestion[], answers: Readonly<Record<string, string>>): QuizGrade{const complete=questions.length>0&&questions.every(q=>q.options.some(o=>o.id===answers[q.id]));const correct=questions.filter(q=>answers[q.id]===q.answerId).length;const needed=Math.ceil(questions.length*0.8);return {complete,correct,needed,total:questions.length,mastered:complete&&correct>=needed}}
+
+// MDX is a data-only boundary: next-mdx-remote v6 strips JS expression
+// attributes by default. Decode literal JSON without evaluating any code.
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isNonemptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function isQuizQuestion(value: unknown): value is QuizQuestion {
+  if (!isRecord(value)) return false;
+  if (!isNonemptyString(value.id) ||
+      !isNonemptyString(value.prompt) ||
+      !isNonemptyString(value.answerId) ||
+      !isNonemptyString(value.explanation) ||
+      !Array.isArray(value.options) ||
+      !value.options.every(option => isRecord(option) &&
+        isNonemptyString(option.id) && isNonemptyString(option.label))) return false;
+  // Only internal lesson links are accepted in feedback.
+  return value.reviewHref === undefined ||
+    (typeof value.reviewHref === 'string' &&
+      /^\/tutorials(?:\/[a-z0-9-]+)*\/?$/.test(value.reviewHref));
+}
+
+/** Returns null for missing, malformed or semantically invalid quiz data. */
+export function parseQuizQuestions(input: unknown): QuizQuestion[] | null {
+  if (typeof input !== 'string') return null;
+  let decoded: unknown;
+  try {
+    decoded = JSON.parse(input);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(decoded) || !decoded.every(isQuizQuestion)) return null;
+  if (quizIssues(decoded).length > 0) return null;
+  return decoded;
+}

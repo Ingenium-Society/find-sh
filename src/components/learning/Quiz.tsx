@@ -1,16 +1,16 @@
 'use client';
 
 import { useId, useState } from 'react';
-import { gradeQuiz, quizIssues, type QuizQuestion } from '@/lib/learning/models';
+import { gradeQuiz, parseQuizQuestions } from '@/lib/learning/models';
 import { buttonClass, LearningPanel } from './LearningControls';
 
-export default function Quiz({ questions, title = 'Module quiz' }: { questions: readonly QuizQuestion[]; title?: string }) {
+export default function Quiz({ questionsJson, title = 'Module quiz' }: { questionsJson?: string; title?: string }) {
   const id = useId();
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [submitted, setSubmitted] = useState(false);
-  const issues = quizIssues(questions);
+  const questions = parseQuizQuestions(questionsJson);
+  if (!questions) return <p role="alert">This quiz is unavailable because its question data is invalid. Use the text-only self-check below.</p>;
   const grade = gradeQuiz(questions, answers);
-  if (issues.length) return <p role="alert">This quiz is unavailable because its question data is invalid. Use the text-only self-check below.</p>;
   return (
     <LearningPanel title={title} description="Choose an answer to each question, then check your understanding. Retrying is free and scores never block navigation.">
       <form className="space-y-4" onSubmit={e => { e.preventDefault(); if (grade.complete) setSubmitted(true); }}>

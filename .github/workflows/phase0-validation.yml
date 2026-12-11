@@ -12,6 +12,7 @@ on:
       - 'docs/phase-0-preview/**'
       - 'scripts/stage-phase0.mjs'
       - 'scripts/phase0-models.test.mjs'
+      - 'scripts/phase0-mdx.test.mjs'
       - '.github/workflows/phase0-validation.yml'
 
 permissions:
@@ -35,6 +36,8 @@ jobs:
         run: npm ci
       - name: Test learning models
         run: node --experimental-strip-types --test scripts/phase0-models.test.mjs
+      - name: Test real MDX quiz data boundary
+        run: node --experimental-strip-types --test scripts/phase0-mdx.test.mjs
       - name: Stage unpublished pilot in runner
         run: |
           if [ ! -d content/computing-fundamentals ]; then
@@ -69,6 +72,10 @@ jobs:
           check_route computing-fundamentals/program-execution 'Program stepper'
           check_route computing-fundamentals/communication 'Localhost simulator'
           check_route computing-fundamentals/checkpoint 'Check answers'
+          grep -Fq 'Computing Fundamentals quiz' /tmp/find-sh-page.html
+          grep -Fq 'Question ' /tmp/find-sh-page.html
+          grep -Fq 'Saved A remains; unsaved B may be lost.' /tmp/find-sh-page.html
+          if grep -Fq 'This quiz is unavailable because its question data is invalid' /tmp/find-sh-page.html; then exit 1; fi
           check_route terminal-basics 'Terminal Basics'
           check_route first-project 'Your First Project'
           curl --fail --silent --show-error http://localhost:3100/tutorials > /tmp/find-sh-home.html
