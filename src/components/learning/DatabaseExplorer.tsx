@@ -18,7 +18,7 @@ export default function DatabaseExplorer() {
         <button type="button" className={buttonClass} aria-pressed={mode === 'sql'} onClick={() => setMode('sql')}>Relational tables {mode === 'sql' ? '✓' : ''}</button>
         <button type="button" className={buttonClass} aria-pressed={mode === 'document'} onClick={() => setMode('document')}>Documents {mode === 'document' ? '✓' : ''}</button>
       </div>
-      <p className="text-xs text-zinc-600 dark:text-zinc-400">Houses: 1 = Aquila; 2 = Phoenix. A task's house ID refers to a house record.</p>
+      <p className="text-xs text-zinc-600 dark:text-zinc-400">Houses: 1 = Aquila; 2 = Phoenix. A task&apos;s house ID refers to a house record.</p>
       {mode === 'sql' ? (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">

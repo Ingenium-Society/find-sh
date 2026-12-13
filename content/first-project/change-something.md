@@ -3,7 +3,7 @@ title: "Change Something"
 category: "Project"
 difficulty: "beginner"
 updatedAt: "2026-09-21"
-order: 2
+order: 4
 ---
 
 # Change Something
@@ -65,7 +65,7 @@ or "make this a heading". It's what every file in this project is written in.
 One `#` is a heading. Two is a subheading.
 ```
 
-Save it and look at the browser. **`Markdown Basics` is now in the sidebar**, under Terminal Basics, in the position `order: 7` puts it.
+Save it and look at the browser. **`Markdown Basics` is now in the sidebar**, under its containing folder; the order controls its position among siblings.
 
 That's the whole mechanism. No registration, no build step, no configuration file listing pages.
 
@@ -96,7 +96,7 @@ set of conventions, and you can learn all of it in ten minutes.
 
 Then add pages alongside it as separate files.
 
-**The folder's position in the sidebar comes from `order` in its `index.md`.** The current sections run 2 through 6, so `order: 7` puts yours last. That's why the field exists — the sidebar sorts by it, not alphabetically.
+**The folder's position in the sidebar comes from `order` in its `index.md`.** The guided curriculum, electives and reference library have reserved order ranges (see AGENTS.md). Choose an order appropriate to the parent section instead of adding an arbitrary top-level section.
 
 **`index.md` is special.** It isn't listed as a child of its own folder, because it *is* the folder's page. Readers reach it through the folder's **View** link. Every folder should have one.
 

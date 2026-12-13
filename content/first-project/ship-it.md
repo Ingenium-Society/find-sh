@@ -3,7 +3,7 @@ title: "C2 — Ship a meaningful contribution"
 category: "Project"
 difficulty: "beginner"
 updatedAt: "2026-12-13"
-order: 3
+order: 2
 ---
 
 # C2 — Ship a meaningful contribution

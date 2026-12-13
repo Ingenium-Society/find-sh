@@ -40,7 +40,6 @@ This register records authoritative sources checked through official publisher p
 | EN08 | [npm Docs — npm ci (v11)](https://docs.npmjs.com/cli/v11/commands/npm-ci/) | Maintainer documentation | F3, C1, S4: reproducible clean install from an existing lockfile; verify the learner's actual npm version. |
 | EN09 | [Astral — uv: Working on projects](https://docs.astral.sh/uv/guides/projects/) | Maintainer documentation | F3 (conceptual), A1/A2: project environment, pyproject.toml, uv.lock and running commands. |
 | EN10 | [GitHub Docs — Removing sensitive data from a repository](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository) | Maintainer security guidance | F3, F4, C2: prevent committing secrets, revoke/rotate exposed credentials first; history rewriting is mentor-assisted recovery, not a beginner exercise. |
-
 | EN11 | [Microsoft — Node.js on WSL 2](https://learn.microsoft.com/en-us/windows/nodejs/setup-on-wsl2) | Maintainer documentation | F1: install Node and npm in the Linux environment. |
 | EN12 | [Node.js — Downloads](https://nodejs.org/en/download/) | Maintainer documentation | F1: choose a supported runtime for the machine. |
 | EN13 | [VS Code — Getting Started](https://code.visualstudio.com/docs/getstarted/getting-started) | Maintainer documentation | F1: editor, workspace and terminal. |
@@ -63,7 +62,6 @@ This register records authoritative sources checked through official publisher p
 | WEB12 | [MongoDB — Data Modeling in MongoDB](https://www.mongodb.com/docs/manual/data-modeling/) | Maintainer documentation | S3: document collections, flexible schemas, embedded or referenced relationships and schema validation. |
 | WEB13 | [MongoDB — MongoDB CRUD Operations](https://www.mongodb.com/docs/manual/crud/) | Maintainer documentation | S3: document creation, queries, updates and deletion; source for the simulated document exercise. |
 | WEB14 | [MongoDB — What Is NoSQL?](https://www.mongodb.com/resources/basics/databases/nosql-explained) | Vendor educational guide | S3: overview of document, key-value, wide-column and graph models. Use for taxonomy, not vendor performance comparisons. |
-
 | WEB15 | [MDN — Using Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) | Technical reference | S3: response.ok, JSON and asynchronous error handling. |
 | WEB16 | [SvelteKit — Creating a project](https://svelte.dev/docs/kit/creating-a-project) | Maintainer documentation | S4a: sv CLI, TypeScript, minimal scaffold. |
 | WEB17 | [SvelteKit — Project structure](https://svelte.dev/docs/kit/project-structure) | Maintainer documentation | S4a: routes and static assets. |

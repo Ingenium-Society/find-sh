@@ -7,15 +7,29 @@ import { TreeNode } from '@/lib/content';
 
 interface FileTreeProps {
   nodes: TreeNode[];
+  onNavigate?: () => void;
 }
 
-export default function FileTree({ nodes }: FileTreeProps) {
+export default function FileTree({ nodes, onNavigate }: FileTreeProps) {
+  const groups = [
+    { label: 'Guided curriculum', nodes: nodes.filter(node => (node.frontmatter?.order ?? 100) < 20) },
+    { label: 'Electives', nodes: nodes.filter(node => (node.frontmatter?.order ?? 100) >= 20 && (node.frontmatter?.order ?? 100) < 100) },
+    { label: 'Reference library', nodes: nodes.filter(node => (node.frontmatter?.order ?? 100) >= 100) },
+  ];
   return (
-    <ul className="space-y-1 text-sm font-medium">
-      {nodes.map((node) => (
-        <FileTreeNode key={node.slug} node={node} />
+    <nav aria-label="Tutorial navigation" className="space-y-5">
+      <Link href="/tutorials" prefetch={false} onClick={onNavigate} className="block rounded px-2 py-2 text-sm font-medium text-blue-700 hover:bg-zinc-100 dark:text-blue-300 dark:hover:bg-zinc-800">
+        Curriculum overview
+      </Link>
+      {groups.filter(group => group.nodes.length > 0).map(group => (
+        <section key={group.label}>
+          <h2 className="mb-2 px-2 text-xs font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{group.label}</h2>
+          <ul className="space-y-1 text-sm font-medium">
+            {group.nodes.map(node => <FileTreeNode key={node.slug} node={node} onNavigate={onNavigate} />)}
+          </ul>
+        </section>
       ))}
-    </ul>
+    </nav>
   );
 }
 
@@ -42,9 +56,13 @@ function FileIcon() {
   );
 }
 
-function FileTreeNode({ node }: { node: TreeNode }) {
+function FileTreeNode({ node, onNavigate }: { node: TreeNode; onNavigate?: () => void }) {
   const pathname = usePathname();
-  const [isOpen, setIsOpen] = useState(true);
+  const route = `/tutorials/${node.slug}`;
+  const [override, setOverride] = useState<{ path: string; open: boolean } | null>(null);
+  const isOpen = override?.path === pathname
+    ? override.open
+    : pathname === route || pathname.startsWith(route + '/');
 
   if (node.type === 'folder') {
     const hasClickableIndex = node.hasIndex;
@@ -54,15 +72,20 @@ function FileTreeNode({ node }: { node: TreeNode }) {
       <li>
         <div className="flex items-center justify-between py-1 px-2 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-300">
           <button
-            onClick={() => setIsOpen(!isOpen)}
+            type="button"
+            aria-expanded={isOpen}
+            onClick={() => setOverride({ path: pathname, open: !isOpen })}
             className="flex items-center gap-2 flex-1 text-left font-semibold"
           >
             <FolderIcon isOpen={isOpen} />
-            <span>{node.name}</span>
+            <span className="min-w-0 break-words">{node.frontmatter?.title || node.name}</span>
           </button>
           {hasClickableIndex && (
             <Link
-              href={`/tutorials/${node.slug}`}
+              href={route}
+              prefetch={false}
+              onClick={onNavigate}
+              aria-current={isFolderActive ? "page" : undefined}
               className={`text-xs px-2 py-0.5 rounded ${
                 isFolderActive
                   ? 'bg-blue-600 text-white font-bold'
@@ -76,7 +99,7 @@ function FileTreeNode({ node }: { node: TreeNode }) {
         {isOpen && node.children && node.children.length > 0 && (
           <ul className="pl-4 mt-1 space-y-1 border-l border-zinc-200 dark:border-zinc-800">
             {node.children.map((child: TreeNode) => (
-              <FileTreeNode key={child.slug} node={child} />
+              <FileTreeNode key={child.slug} node={child} onNavigate={onNavigate} />
             ))}
           </ul>
         )}
@@ -89,7 +112,10 @@ function FileTreeNode({ node }: { node: TreeNode }) {
   return (
     <li>
       <Link
-        href={`/tutorials/${node.slug}`}
+        href={route}
+        prefetch={false}
+        onClick={onNavigate}
+        aria-current={isActive ? "page" : undefined}
         className={`flex items-center gap-2 py-1.5 px-2 rounded-md transition-colors ${
           isActive
             ? 'bg-blue-600 text-white font-semibold'

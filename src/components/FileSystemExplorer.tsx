@@ -70,7 +70,8 @@ export default function FileSystemExplorer() {
   const push = useCallback((entries: Omit<LogEntry, 'id'>[]) => {
     setLog((prev) => {
       const next = [...prev];
-      entries.forEach((e, i) => next.push({ ...e, id: prev.length + i }));
+      const nextId = (prev.at(-1)?.id ?? -1) + 1;
+      entries.forEach((e, i) => next.push({ ...e, id: nextId + i }));
       return next.slice(-40);
     });
   }, []);
@@ -91,7 +92,7 @@ export default function FileSystemExplorer() {
           .map((c) => (c.dir ? `${c.name}/` : c.name));
         entries.push({ kind: 'output', text: names.join('   ') });
         note = showHidden
-          ? 'ls -a includes hidden files. Names starting with a dot are hidden by default — which is why secrets live in .env.'
+          ? 'ls -a includes hidden files. Names starting with a dot are hidden by default. Hidden files are not protected secrets.'
           : 'ls lists what is inside the current folder. The trailing slash on folders is a convention, not part of the name.';
       } else if (cmd === 'cd ..') {
         if (cwd === HOME) {
@@ -106,7 +107,7 @@ export default function FileSystemExplorer() {
         note = 'cd ~ takes you home from anywhere. ~ is shorthand for your home folder — the escape hatch when you are lost.';
       } else if (cmd.startsWith('cd ')) {
         const target = cmd.slice(3);
-        const next = `${cwd}/${target}`;
+        const next = target.startsWith('/') ? target : `${cwd}/${target}`;
         const node = findNode(next);
         if (node?.dir) {
           setCwd(next);
@@ -177,14 +178,23 @@ export default function FileSystemExplorer() {
               return (
                 <div
                   key={node.path}
-                  onClick={clickable ? () => run(`cd ${node.name}`) : undefined}
+                  onClick={clickable ? () => run(`cd ${node.path}`) : undefined}
+                  role={clickable ? 'button' : undefined}
+                  tabIndex={clickable ? 0 : undefined}
+                  aria-label={clickable ? 'Open folder ' + node.name : undefined}
+                  onKeyDown={clickable ? event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      run(`cd ${node.path}`);
+                    }
+                  } : undefined}
                   className={
                     (here
                       ? 'font-medium text-blue-700 dark:text-blue-300'
                       : onPath
                         ? 'text-zinc-800 dark:text-zinc-200'
                         : 'text-zinc-500 dark:text-zinc-400') +
-                    (clickable ? ' cursor-pointer hover:underline' : '')
+                    (clickable ? ' cursor-pointer hover:underline focus-visible:outline-2 focus-visible:outline-blue-600' : '')
                   }
                 >
                   {prefix}
@@ -222,7 +232,7 @@ export default function FileSystemExplorer() {
             </div>
           </div>
 
-          <p className="mb-3 min-h-[2.5rem] text-[12.5px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <p role="status" className="mb-3 min-h-[2.5rem] text-[12.5px] leading-relaxed text-zinc-600 dark:text-zinc-400">
             {hint}
           </p>
 
@@ -237,6 +247,7 @@ export default function FileSystemExplorer() {
                 {cmd}
               </button>
             ))}
+            <button type="button" onClick={() => { setCwd(HOME); setLog([{ id: 0, kind: 'note', text: 'Practice filesystem reset.' }]); setHint('You are back at the simulated home folder.'); }} className="min-h-9 rounded border border-zinc-300 px-2 py-1 text-xs dark:border-zinc-700">Reset filesystem</button>
           </div>
         </div>
       </div>
