@@ -15,7 +15,7 @@ This is the Software & AI division's working library. No prior programming exper
 1. **[Computing Fundamentals](/tutorials/computing-fundamentals)** — four lessons on computers, operating systems, programs and networks.
 2. **[Engineering Foundations](/tutorials/foundations)** — ten lessons on setup (including WSL), terminals, projects, Git and debugging. Follow only your platform.
 3. **[Your First Project](/tutorials/first-project)** — run and contribute to this site. You do not need to know React or JavaScript for the contribution.
-4. **Web development** is our initial specialization focus. After the common path, use [MDN's web learning guide](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core) and ask a mentor about the next project.
+4. **[Software & Web Engineering](/tutorials/software-engineering)** — JavaScript, TypeScript, HTML/CSS, DOM, APIs, SQL/NoSQL, one of three framework paths, and a project to test and ship.
 
 ## Optional learning
 

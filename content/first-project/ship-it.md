@@ -53,4 +53,4 @@ Your origin must be your fork or an authorized club remote. Do not use force pus
 
 ## Next
 
-Choose a small web project with your mentor. If you get stuck, use [When It Breaks](/tutorials/first-project/when-it-breaks).
+Continue with [Software & Web Engineering](/tutorials/software-engineering) and choose a small web project with your mentor. If you get stuck, use [When It Breaks](/tutorials/first-project/when-it-breaks).

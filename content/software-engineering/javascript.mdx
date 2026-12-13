@@ -1,0 +1,62 @@
+---
+title: "JavaScript fundamentals"
+category: "Software Engineering"
+difficulty: "beginner"
+updatedAt: "2026-12-13"
+order: 1
+---
+
+# JavaScript fundamentals
+
+JavaScript is the programming language used by browsers and also by runtimes such as Node.js. You will start with Node so you can learn the language without worrying about webpage layout.
+
+Create a new folder named `task-practice`. In it, create `tasks.mjs`:
+
+```javascript
+const tasks = [
+  { id: 1, title: "Sketch layout", done: true },
+  { id: 2, title: "Build task list", done: false }
+];
+
+function countOpen(items) {
+  let count = 0;
+  for (const task of items) {
+    if (!task.done) {
+      count = count + 1;
+    }
+  }
+  return count;
+}
+
+console.log(countOpen(tasks));
+```
+
+Run `node tasks.mjs` in the folder. Expected output: 1.
+
+| Concept | In the example |
+| --- | --- |
+| Value | Number, string, boolean |
+| Variable | count, tasks |
+| Array | The ordered list of tasks |
+| Object | One task with named fields |
+| Condition | if the task is not done |
+| Loop | Visit every task |
+| Function | countOpen receives a list and returns a number |
+
+Change the second task to done: true and predict the output before running it. Add another task and check again.
+
+<ProgramStepper />
+
+The stepper is a fixed miniature example, not a JavaScript execution environment. Use your real Node runtime to run your own program.
+
+## Challenge
+
+Write a function that returns only open tasks. You can start with an empty array, loop, and use push to append a matching task. Test an empty array as well as a mixed list. Explain the difference between a boolean value and the string "true".
+
+## References & Further Reading
+
+- [MDN — Core learning modules](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core)
+
+## Next
+
+[TypeScript basics](/tutorials/software-engineering/typescript)

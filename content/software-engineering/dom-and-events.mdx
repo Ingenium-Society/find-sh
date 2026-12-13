@@ -1,0 +1,171 @@
+---
+title: "DOM and events"
+category: "Software Engineering"
+difficulty: "beginner"
+updatedAt: "2026-12-13"
+order: 4
+---
+
+# DOM and events
+
+The Document Object Model (DOM) is the browser's object representation of the page. An event is something the browser reports, such as a button click.
+
+In the same web-practice folder, put this into script.js:
+
+```javascript
+const button = document.querySelector("#complete");
+const summary = document.querySelector("#summary");
+const firstTask = document.querySelector("#tasks li");
+
+button.addEventListener("click", () => {
+  firstTask.classList.add("done");
+  firstTask.textContent = "Sketch layout (complete)";
+  summary.textContent = "1 task open";
+  button.disabled = true;
+});
+```
+
+Reload index.html and click the button. The browser updates the existing page without reloading it. Try with the keyboard: Tab to focus the button, then Enter.
+
+If nothing changes, open developer tools and inspect the Console. Check IDs and whether script.js loaded. A null value from querySelector means no element matched. In this specific page the elements are present; reusable code should check that before accessing them.
+
+```text
+User event -> Event handler -> State/data change -> Update displayed UI
+```
+
+This is the mental model frameworks build on. The frontend is the UI and browser code. A backend handles server-side requests and rules. A database stores data for retrieval and updates. A static page can work without either an application backend or a database.
+
+**Checkpoint:** add a second button that resets the example. Use textContent for plain text rather than inserting unchecked HTML.
+
+## Module self-check
+
+<Quiz title="DOM and events — self-check" questionsJson='[
+  {
+    "id": "q1",
+    "prompt": "Which describes webpage structure?",
+    "options": [
+      {
+        "id": "0",
+        "label": "CSS"
+      },
+      {
+        "id": "1",
+        "label": "HTML"
+      },
+      {
+        "id": "2",
+        "label": "Git"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "HTML supplies semantic elements.",
+    "reviewHref": "/tutorials/software-engineering/dom-and-events"
+  },
+  {
+    "id": "q2",
+    "prompt": "Which is responsible for visual styling?",
+    "options": [
+      {
+        "id": "0",
+        "label": "CSS"
+      },
+      {
+        "id": "1",
+        "label": "SQL"
+      },
+      {
+        "id": "2",
+        "label": "The lockfile"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "CSS controls layout and appearance.",
+    "reviewHref": "/tutorials/software-engineering/dom-and-events"
+  },
+  {
+    "id": "q3",
+    "prompt": "What is the DOM?",
+    "options": [
+      {
+        "id": "0",
+        "label": "A database engine"
+      },
+      {
+        "id": "1",
+        "label": "A Git remote"
+      },
+      {
+        "id": "2",
+        "label": "The browser&apos;s object model of a document"
+      }
+    ],
+    "answerId": "2",
+    "explanation": "Browser scripts can interact with DOM objects.",
+    "reviewHref": "/tutorials/software-engineering/dom-and-events"
+  },
+  {
+    "id": "q4",
+    "prompt": "What happens when a click handler runs?",
+    "options": [
+      {
+        "id": "0",
+        "label": "The CPU becomes a server"
+      },
+      {
+        "id": "1",
+        "label": "It can update state and displayed elements"
+      },
+      {
+        "id": "2",
+        "label": "Git automatically commits"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "Events trigger behavior.",
+    "reviewHref": "/tutorials/software-engineering/dom-and-events"
+  },
+  {
+    "id": "q5",
+    "prompt": "Why use a native button?",
+    "options": [
+      {
+        "id": "0",
+        "label": "It supports standard keyboard interaction"
+      },
+      {
+        "id": "1",
+        "label": "It stores passwords"
+      },
+      {
+        "id": "2",
+        "label": "It requires a paid API"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "Native semantics support accessible interaction.",
+    "reviewHref": "/tutorials/software-engineering/dom-and-events"
+  }
+]' />
+
+<details>
+<summary>Text-only questions and answers</summary>
+
+1. **Which describes webpage structure?** CSS / HTML / Git. Answer: HTML. HTML supplies semantic elements.
+
+2. **Which is responsible for visual styling?** CSS / SQL / The lockfile. Answer: CSS. CSS controls layout and appearance.
+
+3. **What is the DOM?** A database engine / A Git remote / The browser's object model of a document. Answer: The browser's object model of a document. Browser scripts can interact with DOM objects.
+
+4. **What happens when a click handler runs?** The CPU becomes a server / It can update state and displayed elements / Git automatically commits. Answer: It can update state and displayed elements. Events trigger behavior.
+
+5. **Why use a native button?** It supports standard keyboard interaction / It stores passwords / It requires a paid API. Answer: It supports standard keyboard interaction. Native semantics support accessible interaction.
+
+</details>
+
+## References & Further Reading
+
+- [MDN — Core learning modules](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core)
+
+## Next
+
+[HTTP and APIs](/tutorials/software-engineering/http-and-apis)
