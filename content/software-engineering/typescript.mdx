@@ -1,0 +1,189 @@
+---
+title: "TypeScript basics"
+category: "Software Engineering"
+difficulty: "beginner"
+updatedAt: "2026-12-13"
+order: 2
+---
+
+# TypeScript basics
+
+TypeScript adds static type checking to JavaScript. It helps catch inconsistent assumptions before execution. A type annotation is not runtime input validation.
+
+In a new practice folder, initialize a project and install the compiler locally:
+
+```bash
+npm init -y
+npm install -D typescript
+```
+
+Create `tasks.ts`:
+
+```typescript
+type Task = {
+  id: number;
+  title: string;
+  done: boolean;
+};
+
+function countOpen(items: Task[]): number {
+  return items.filter(task => !task.done).length;
+}
+
+const tasks: Task[] = [
+  { id: 1, title: "Sketch layout", done: false }
+];
+
+console.log(countOpen(tasks));
+```
+
+Check your file:
+
+```bash
+npx tsc --noEmit --strict tasks.ts
+```
+
+No output usually means the type check passed. Change done to the string "false" and repeat; then fix it. To run the example, compile it and run the generated JavaScript:
+
+```bash
+npx tsc --strict tasks.ts
+node tasks.js
+```
+
+If PowerShell blocks npm scripts, use npm.cmd and npx.cmd under school policy. Keep the lockfile and exclude generated dependencies from Git.
+
+**Checkpoint:** explain how a Task type helps your editor catch the wrong field type, and why network JSON still needs validation at runtime.
+
+## Module self-check
+
+<Quiz title="TypeScript basics — self-check" questionsJson='[
+  {
+    "id": "q1",
+    "prompt": "What does a function return?",
+    "options": [
+      {
+        "id": "0",
+        "label": "A result to its caller"
+      },
+      {
+        "id": "1",
+        "label": "Always a file"
+      },
+      {
+        "id": "2",
+        "label": "A Git branch"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "Functions can return values.",
+    "reviewHref": "/tutorials/software-engineering/typescript"
+  },
+  {
+    "id": "q2",
+    "prompt": "What is an array useful for?",
+    "options": [
+      {
+        "id": "0",
+        "label": "A list of items"
+      },
+      {
+        "id": "1",
+        "label": "Only passwords"
+      },
+      {
+        "id": "2",
+        "label": "An operating system"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "Arrays organize a sequence of values.",
+    "reviewHref": "/tutorials/software-engineering/typescript"
+  },
+  {
+    "id": "q3",
+    "prompt": "Which is a boolean?",
+    "options": [
+      {
+        "id": "0",
+        "label": "\"false\""
+      },
+      {
+        "id": "1",
+        "label": "false"
+      },
+      {
+        "id": "2",
+        "label": "0 as text"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "A quoted word is a string.",
+    "reviewHref": "/tutorials/software-engineering/typescript"
+  },
+  {
+    "id": "q4",
+    "prompt": "What does TypeScript primarily add?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Automatic database hosting"
+      },
+      {
+        "id": "1",
+        "label": "Static type checking"
+      },
+      {
+        "id": "2",
+        "label": "Automatic runtime validation of every JSON response"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "Types catch many mismatches before running.",
+    "reviewHref": "/tutorials/software-engineering/typescript"
+  },
+  {
+    "id": "q5",
+    "prompt": "Why test an empty array?",
+    "options": [
+      {
+        "id": "0",
+        "label": "It is a useful edge case"
+      },
+      {
+        "id": "1",
+        "label": "It is impossible"
+      },
+      {
+        "id": "2",
+        "label": "It deletes source code"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "Boundary cases reveal assumptions.",
+    "reviewHref": "/tutorials/software-engineering/typescript"
+  }
+]' />
+
+<details>
+<summary>Text-only questions and answers</summary>
+
+1. **What does a function return?** A result to its caller / Always a file / A Git branch. Answer: A result to its caller. Functions can return values.
+
+2. **What is an array useful for?** A list of items / Only passwords / An operating system. Answer: A list of items. Arrays organize a sequence of values.
+
+3. **Which is a boolean?** "false" / false / 0 as text. Answer: false. A quoted word is a string.
+
+4. **What does TypeScript primarily add?** Automatic database hosting / Static type checking / Automatic runtime validation of every JSON response. Answer: Static type checking. Types catch many mismatches before running.
+
+5. **Why test an empty array?** It is a useful edge case / It is impossible / It deletes source code. Answer: It is a useful edge case. Boundary cases reveal assumptions.
+
+</details>
+
+## References & Further Reading
+
+- [TypeScript — Handbook](https://www.typescriptlang.org/docs/handbook/intro)
+- [MDN — Core learning modules](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core)
+
+## Next
+
+[HTML and CSS](/tutorials/software-engineering/html-and-css)

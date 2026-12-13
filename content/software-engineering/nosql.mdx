@@ -1,0 +1,187 @@
+---
+title: "NoSQL and choosing a data model"
+category: "Software Engineering"
+difficulty: "beginner"
+updatedAt: "2026-12-13"
+order: 8
+---
+
+# NoSQL and choosing a data model
+
+NoSQL is a family of database models, not one database or query language. Examples include document, key-value, graph and wide-column databases. This short lesson focuses on a document database such as MongoDB.
+
+A document collection can represent the same task records as JSON-like objects:
+
+```json
+[
+  {
+    "_id": 1,
+    "houseId": 1,
+    "title": "Sketch layout",
+    "done": false
+  }
+]
+```
+
+MongoDB uses BSON documents (JSON-like, with additional types). Documents may embed related data or reference other documents. Flexible schemas still need validation; no schema is not the goal.
+
+<DatabaseExplorer />
+
+Switch between table and document views. The simulator keeps the same data and shows different representations. Try adding, reading, updating and deleting a fictional task.
+
+Here are illustrative MongoDB shell operations, not commands you need to run on a live service:
+
+```javascript
+db.tasks.insertOne({ houseId: 1, title: "Draft poster", done: false })
+db.tasks.find({ done: false })
+db.tasks.updateOne({ title: "Draft poster" }, { $set: { done: true } })
+db.tasks.deleteOne({ title: "Draft poster" })
+```
+
+In a real application use the unique _id for targeted updates and deletes, rather than assuming a title is unique.
+
+| Question | Relational SQL | Document NoSQL |
+| --- | --- | --- |
+| Structure | Tables, defined fields and constraints | Documents, optionally validated schemas |
+| Relationships | Foreign keys and joins | Embedded data or references |
+| Example | SQLite, PostgreSQL | MongoDB |
+| Good reason to choose | Related entities and integrity constraints | Data commonly accessed as a flexible document |
+
+Neither is inherently always faster, simpler or more scalable. Consider access patterns, data integrity, deployment and team familiarity. Start with SQLite for local SQL practice; no MongoDB account is required.
+
+**Checkpoint:** draw both representations of the same fictional data and justify which you would choose for a house-points tracker with linked members and events.
+
+## Module self-check
+
+<Quiz title="NoSQL and choosing a data model — self-check" questionsJson='[
+  {
+    "id": "q1",
+    "prompt": "A fetch call receives HTTP 404. What is true?",
+    "options": [
+      {
+        "id": "0",
+        "label": "It always rejects automatically"
+      },
+      {
+        "id": "1",
+        "label": "Check response.ok; a response was received"
+      },
+      {
+        "id": "2",
+        "label": "The SSD is broken"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "HTTP error statuses are responses.",
+    "reviewHref": "/tutorials/software-engineering/nosql"
+  },
+  {
+    "id": "q2",
+    "prompt": "What is a primary key?",
+    "options": [
+      {
+        "id": "0",
+        "label": "A secret login token"
+      },
+      {
+        "id": "1",
+        "label": "A CSS selector"
+      },
+      {
+        "id": "2",
+        "label": "A unique identifier for a row"
+      }
+    ],
+    "answerId": "2",
+    "explanation": "It identifies a record.",
+    "reviewHref": "/tutorials/software-engineering/nosql"
+  },
+  {
+    "id": "q3",
+    "prompt": "Which SQL clause filters rows?",
+    "options": [
+      {
+        "id": "0",
+        "label": "WHERE"
+      },
+      {
+        "id": "1",
+        "label": "HTML"
+      },
+      {
+        "id": "2",
+        "label": "npm"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "WHERE expresses a condition.",
+    "reviewHref": "/tutorials/software-engineering/nosql"
+  },
+  {
+    "id": "q4",
+    "prompt": "What does CRUD stand for?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Compile, Run, Upload, Deploy"
+      },
+      {
+        "id": "1",
+        "label": "Create, Read, Update, Delete"
+      },
+      {
+        "id": "2",
+        "label": "Copy, Rename, Undo, Download"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "These are common persistent data operations.",
+    "reviewHref": "/tutorials/software-engineering/nosql"
+  },
+  {
+    "id": "q5",
+    "prompt": "Which statement about NoSQL is accurate?",
+    "options": [
+      {
+        "id": "0",
+        "label": "It has no structure or validation"
+      },
+      {
+        "id": "1",
+        "label": "It is always faster than SQL"
+      },
+      {
+        "id": "2",
+        "label": "It includes several data models, such as documents"
+      }
+    ],
+    "answerId": "2",
+    "explanation": "NoSQL is a family; choose based on requirements.",
+    "reviewHref": "/tutorials/software-engineering/nosql"
+  }
+]' />
+
+<details>
+<summary>Text-only questions and answers</summary>
+
+1. **A fetch call receives HTTP 404. What is true?** It always rejects automatically / Check response.ok; a response was received / The SSD is broken. Answer: Check response.ok; a response was received. HTTP error statuses are responses.
+
+2. **What is a primary key?** A secret login token / A CSS selector / A unique identifier for a row. Answer: A unique identifier for a row. It identifies a record.
+
+3. **Which SQL clause filters rows?** WHERE / HTML / npm. Answer: WHERE. WHERE expresses a condition.
+
+4. **What does CRUD stand for?** Compile, Run, Upload, Deploy / Create, Read, Update, Delete / Copy, Rename, Undo, Download. Answer: Create, Read, Update, Delete. These are common persistent data operations.
+
+5. **Which statement about NoSQL is accurate?** It has no structure or validation / It is always faster than SQL / It includes several data models, such as documents. Answer: It includes several data models, such as documents. NoSQL is a family; choose based on requirements.
+
+</details>
+
+## References & Further Reading
+
+- [MongoDB — Data modeling](https://www.mongodb.com/docs/manual/data-modeling/)
+- [MongoDB — CRUD operations](https://www.mongodb.com/docs/manual/crud/)
+- [PostgreSQL — SQL tutorial](https://www.postgresql.org/docs/current/tutorial-sql.html)
+
+## Next
+
+[Choose a web stack](/tutorials/software-engineering/choose-a-stack)

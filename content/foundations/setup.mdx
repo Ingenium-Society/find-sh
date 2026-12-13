@@ -1,0 +1,226 @@
+---
+title: "Set up your machine"
+category: "Engineering Foundations"
+difficulty: "beginner"
+updatedAt: "2026-12-13"
+order: 2
+---
+
+# Set up your machine
+
+Use one environment. You need VS Code, Git, Node.js and npm. You do not need Python, Docker, a database or a paid API yet. The site CI uses Node 22; for new web projects use a supported recent LTS release (check the framework's requirements, e.g. Node 22.12 or newer in the 22 line).
+
+## Windows — WSL 2 + Ubuntu (recommended)
+
+Check that your school permits WSL and virtualization. If it is unavailable, use the native Windows alternative below. Save work before restarting. In administrator PowerShell:
+
+```powershell
+wsl --install -d Ubuntu
+```
+
+Restart if prompted. Launch Ubuntu and create a Linux username and password (the password is not displayed while typing). In Windows PowerShell verify:
+
+```powershell
+wsl --list --verbose
+```
+
+Look for Ubuntu and version 2. If WSL fails, use [Microsoft's troubleshooting guide](https://learn.microsoft.com/windows/wsl/troubleshooting) or ask IT. Do not bypass restrictions.
+
+Open Ubuntu or run `wsl -d Ubuntu`, then use the Linux shell:
+
+```bash
+cd ~
+mkdir -p ~/projects
+cd ~/projects
+pwd
+sudo apt update
+sudo apt install git curl
+```
+
+The path should be under your Linux home, usually `/home/your-name/projects`, not `/mnt/c/Windows/System32`. If you opened WSL from System32, `cd ~` solves the directory problem. Use the [official WSL Node setup guide](https://learn.microsoft.com/en-us/windows/nodejs/setup-on-wsl2) to install nvm **inside Ubuntu** (review its installation command before running it); reopen Ubuntu, then:
+
+```bash
+command -v nvm
+nvm install 22
+node --version
+npm --version
+git --version
+command -v node
+```
+
+Install VS Code on Windows and the official WSL extension. In Ubuntu, open your project directory with `code .`. Check the WSL indicator in VS Code and run the version commands again in its integrated terminal. For further details see [WSL](/tutorials/terminal-basics/windows/wsl).
+
+## macOS
+
+Install [VS Code](https://code.visualstudio.com/download), Git via the [official Git install guide](https://git-scm.com/install/mac) and Node.js using the [official download page](https://nodejs.org/en/download). Choose a supported LTS installer appropriate for your architecture. The Command Line Tools prompt for Git may require admin approval. Open Terminal or the VS Code integrated terminal:
+
+```bash
+mkdir -p ~/projects
+cd ~/projects
+git --version
+node --version
+npm --version
+```
+
+If the `code` command is unavailable, use File → Open Folder in VS Code; optionally install the shell command using VS Code's Command Palette.
+
+## Linux
+
+On Ubuntu/Debian install Git and curl with `sudo apt update` and `sudo apt install git curl` if permitted. Other distributions use their own package managers. Install VS Code from its [official Linux guide](https://code.visualstudio.com/docs/setup/linux). Use the [Node download instructions](https://nodejs.org/en/download) for your distribution; the nvm method also works on supported Linux shells. Verify using the macOS commands above.
+
+## Windows — native fallback
+
+If WSL is blocked, install [Git for Windows](https://git-scm.com/install/windows), [Node LTS](https://nodejs.org/en/download) and [VS Code](https://code.visualstudio.com/download) with permitted installers. Open an ordinary PowerShell terminal:
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$HOME/projects"
+Set-Location "$HOME/projects"
+git --version
+node --version
+npm.cmd --version
+```
+
+If the school blocks PowerShell script execution, use `npm.cmd` rather than bypassing policy. Use the native Windows/PowerShell examples or the Git Bash terminal if available. If no tools can be installed, use a mentor-approved lab or existing browser environment, subject to school and account rules.
+
+<WorkflowExplorer topic="wsl" />
+
+## Verify before proceeding
+
+Your Git, Node and npm commands should report versions without errors. Do not use `sudo npm install` or repeatedly install tools in both WSL and Windows. If a command cannot be found, reopen your terminal and verify the installation location; ask a mentor if needed.
+
+## Module self-check
+
+<Quiz title="Set up your machine — self-check" questionsJson='[
+  {
+    "id": "q1",
+    "prompt": "Where should a Linux-based WSL project live?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Linux home directory"
+      },
+      {
+        "id": "1",
+        "label": "Windows System32"
+      },
+      {
+        "id": "2",
+        "label": "A random system directory"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "Keep development work under your own Linux home directory.",
+    "reviewHref": "/tutorials/foundations/setup"
+  },
+  {
+    "id": "q2",
+    "prompt": "Which shell runs Ubuntu commands?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Administrator PowerShell only"
+      },
+      {
+        "id": "1",
+        "label": "The Ubuntu/WSL shell"
+      },
+      {
+        "id": "2",
+        "label": "The browser address bar"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "Verify the shell and tool location before installing.",
+    "reviewHref": "/tutorials/foundations/setup"
+  },
+  {
+    "id": "q3",
+    "prompt": "What if school policy prevents installing WSL?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Bypass the administrator"
+      },
+      {
+        "id": "1",
+        "label": "Delete Windows"
+      },
+      {
+        "id": "2",
+        "label": "Use the approved native fallback or ask IT"
+      }
+    ],
+    "answerId": "2",
+    "explanation": "Permission is part of safe setup.",
+    "reviewHref": "/tutorials/foundations/setup"
+  },
+  {
+    "id": "q4",
+    "prompt": "What does node --version check?",
+    "options": [
+      {
+        "id": "0",
+        "label": "GitHub account"
+      },
+      {
+        "id": "1",
+        "label": "The Node runtime available in this shell"
+      },
+      {
+        "id": "2",
+        "label": "The internet speed"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "It checks the resolved executable, not every installation.",
+    "reviewHref": "/tutorials/foundations/setup"
+  },
+  {
+    "id": "q5",
+    "prompt": "Why open the project folder instead of a single file?",
+    "options": [
+      {
+        "id": "0",
+        "label": "To give the editor and terminal a shared workspace"
+      },
+      {
+        "id": "1",
+        "label": "To give the editor admin access"
+      },
+      {
+        "id": "2",
+        "label": "To upload all files automatically"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "The folder gives the tools project context.",
+    "reviewHref": "/tutorials/foundations/setup"
+  }
+]' />
+
+<details>
+<summary>Text-only questions and answers</summary>
+
+1. **Where should a Linux-based WSL project live?** Linux home directory / Windows System32 / A random system directory. Answer: Linux home directory. Keep development work under your own Linux home directory.
+
+2. **Which shell runs Ubuntu commands?** Administrator PowerShell only / The Ubuntu/WSL shell / The browser address bar. Answer: The Ubuntu/WSL shell. Verify the shell and tool location before installing.
+
+3. **What if school policy prevents installing WSL?** Bypass the administrator / Delete Windows / Use the approved native fallback or ask IT. Answer: Use the approved native fallback or ask IT. Permission is part of safe setup.
+
+4. **What does node --version check?** GitHub account / The Node runtime available in this shell / The internet speed. Answer: The Node runtime available in this shell. It checks the resolved executable, not every installation.
+
+5. **Why open the project folder instead of a single file?** To give the editor and terminal a shared workspace / To give the editor admin access / To upload all files automatically. Answer: To give the editor and terminal a shared workspace. The folder gives the tools project context.
+
+</details>
+
+## References & Further Reading
+
+- [Microsoft — Install WSL](https://learn.microsoft.com/windows/wsl/install)
+- [Microsoft — WSL environment](https://learn.microsoft.com/en-us/windows/wsl/setup/environment)
+- [Microsoft — Node.js in WSL](https://learn.microsoft.com/en-us/windows/nodejs/setup-on-wsl2)
+- [VS Code — Remote WSL](https://code.visualstudio.com/docs/remote/wsl)
+- [Node.js downloads](https://nodejs.org/en/download)
+
+## Next
+
+[Navigate and work with files](/tutorials/foundations/files-and-paths)

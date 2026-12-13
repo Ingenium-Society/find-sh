@@ -8,14 +8,14 @@ export default function Home() {
           Ingenium Software & AI Tutorials
         </h1>
         <p className="text-lg text-zinc-600 dark:text-zinc-400">
-          Practical, code-focused reference guides for club projects and engineering workflows.
+          Learn how computers work, contribute to a real project, and build your first web application. Free, practical lessons with interactive exercises.
         </p>
         <div className="flex gap-4">
           <Link
             href="/tutorials"
             className="rounded-full bg-foreground text-background px-6 py-3 font-medium hover:opacity-90 transition-opacity"
           >
-            Browse Tutorials
+            Start Learning
           </Link>
         </div>
       </main>

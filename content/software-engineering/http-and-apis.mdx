@@ -1,0 +1,51 @@
+---
+title: "HTTP and APIs"
+category: "Software Engineering"
+difficulty: "beginner"
+updatedAt: "2026-12-13"
+order: 5
+---
+
+# HTTP and APIs
+
+An API is a defined interface one program uses to interact with another. A web API often uses HTTP requests and responses, with JSON data.
+
+```text
+Browser -> GET /api/tasks -> Backend -> Database
+Browser <- 200 + JSON     <- Backend <- Records
+```
+
+| HTTP method | Common intent |
+| --- | --- |
+| GET | Read resources |
+| POST | Create or submit data |
+| PATCH | Partially update a resource |
+| DELETE | Remove a resource |
+
+The method communicates intent; the server must implement and enforce the actual behavior. JSON is a text format, not a database. An HTTP response has a status, headers and often a body.
+
+| Status | Meaning in an example API |
+| --- | --- |
+| 200 | Success |
+| 201 | Resource created |
+| 400 | Invalid request |
+| 404 | Resource not found |
+| 405 | Method not allowed |
+| 500 | Server-side failure |
+
+A connection error may have no HTTP status at all.
+
+<ApiPlayground />
+
+Try a GET for the tasks endpoint, a POST with a missing title, then a POST with valid data. Compare the responses. This simulation uses fixed local fixtures; it never contacts a real API or creates a real record.
+
+**Checkpoint:** sketch the request and response for creating a task. Explain why the backend must validate the request even if the frontend has a form check.
+
+## References & Further Reading
+
+- [MDN — Overview of HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview)
+- [MDN — Using Fetch](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch)
+
+## Next
+
+[Fetch and JSON](/tutorials/software-engineering/fetch-and-json)

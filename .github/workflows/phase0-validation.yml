@@ -1,0 +1,67 @@
+name: Curriculum validation
+
+# CI validates the review branch; no deploy or release credentials.
+on:
+  push:
+    branches: ['feat/phase0-learning', 'main']
+  pull_request:
+    branches: ['main']
+    paths:
+      - 'content/**'
+      - 'src/**'
+      - 'scripts/**'
+      - 'package*.json'
+      - '.github/workflows/phase0-validation.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: curriculum-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Test models, all real MDX quizzes, and the teaching SQLite API
+        run: node --experimental-strip-types --test scripts/phase0-models.test.mjs scripts/web-models.test.mjs scripts/phase0-mdx.test.mjs scripts/lesson-api.test.mjs
+      - name: Validate frontmatter, routes, and MDX
+        run: npm run check:content
+      - name: Lint
+        run: npm run lint
+      - name: Build production website
+        run: npm run build
+      - name: Install isolated browser test tooling
+        run: |
+          npm install --prefix "$RUNNER_TEMP/find-sh-browser" --no-save --no-package-lock --no-audit --no-fund playwright@1.65.2
+          echo "FIND_SH_BROWSER_TOOLS=$RUNNER_TEMP/find-sh-browser" >> "$GITHUB_ENV"
+          if ! command -v google-chrome >/dev/null && ! command -v google-chrome-stable >/dev/null; then
+            "$RUNNER_TEMP/find-sh-browser/node_modules/.bin/playwright" install --with-deps chromium
+            echo "FIND_SH_BUNDLED_BROWSER=1" >> "$GITHUB_ENV"
+          fi
+      - name: Check every tutorial route and desktop/mobile interactions
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm run start -- --hostname 127.0.0.1 --port 3100 > /tmp/find-sh-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true; cat /tmp/find-sh-server.log' EXIT
+          for attempt in $(seq 1 45); do
+            if curl --fail --silent http://127.0.0.1:3100/tutorials > /tmp/find-sh-home.html; then break; fi
+            sleep 1
+          done
+          node scripts/check-routes.mjs
+          node scripts/browser-learning.mjs

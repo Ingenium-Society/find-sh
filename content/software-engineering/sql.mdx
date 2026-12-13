@@ -1,0 +1,76 @@
+---
+title: "Relational databases and SQL"
+category: "Software Engineering"
+difficulty: "beginner"
+updatedAt: "2026-12-13"
+order: 7
+---
+
+# Relational databases and SQL
+
+A database stores and manages data so a program can query and update it. Browser-local storage is not shared server-side storage. SQL is a query language used by relational databases such as SQLite and PostgreSQL.
+
+Our fictional club has houses and tasks:
+
+```text
+houses                         tasks
+id (primary key) <------------- house_id (foreign key)
+name                           id (primary key)
+                               title, done
+```
+
+The primary key uniquely identifies a row. The foreign key refers to another table. A schema defines the expected structure and constraints.
+
+<DatabaseExplorer />
+
+Use the table view. Create a task, mark it complete, filter open tasks, delete a disposable task, and reset. The simulation is not a SQL engine and does not execute arbitrary queries.
+
+## Optional real SQL practice
+
+Install SQLite only if permitted, using [the SQLite quick start](https://www.sqlite.org/quickstart.html). Run `sqlite3 practice.db` in a new scratch folder. Use a fresh database file and type:
+
+```sql
+PRAGMA foreign_keys = ON;
+CREATE TABLE houses (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL
+);
+CREATE TABLE tasks (
+  id INTEGER PRIMARY KEY,
+  house_id INTEGER NOT NULL REFERENCES houses(id),
+  title TEXT NOT NULL,
+  done INTEGER NOT NULL DEFAULT 0 CHECK (done IN (0, 1))
+);
+
+INSERT INTO houses (id, name) VALUES (1, 'Aquila'), (2, 'Phoenix');
+INSERT INTO tasks (house_id, title) VALUES (1, 'Sketch layout');
+SELECT * FROM tasks;
+UPDATE tasks SET done = 1 WHERE id = 1;
+SELECT * FROM tasks WHERE done = 1;
+SELECT tasks.title, houses.name
+FROM tasks JOIN houses ON tasks.house_id = houses.id;
+DELETE FROM tasks WHERE id = 1;
+```
+
+Use `.quit` to exit. Reopen practice.db and inspect the tables: the database file persists across sessions. The example assumes a fresh scratch database; running CREATE TABLE again on the same file reports that the table exists. Keep the WHERE clause on targeted updates/deletes.
+
+| CRUD | SQL |
+| --- | --- |
+| Create | INSERT |
+| Read | SELECT |
+| Update | UPDATE |
+| Delete | DELETE |
+
+SQL has constraints and joins; it is a strong default for related structured data. In real applications pass user values through parameterized queries, validate and authorize requests server-side, and keep credentials private. Never run practice DELETE or UPDATE queries against a live club database.
+
+**Checkpoint:** predict which row a WHERE condition matches and explain the relationship between houses and tasks.
+
+## References & Further Reading
+
+- [SQLite — Quick start](https://www.sqlite.org/quickstart.html)
+- [PostgreSQL — SQL tutorial](https://www.postgresql.org/docs/current/tutorial-sql.html)
+- [SQLite — When to use SQLite](https://sqlite.org/whentouse.html)
+
+## Next
+
+[NoSQL and data models](/tutorials/software-engineering/nosql)

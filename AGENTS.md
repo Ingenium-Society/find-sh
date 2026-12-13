@@ -10,31 +10,16 @@ A teaching site for the Software & AI division of Ingenium Society Club. Members
 
 **Practicality over theory is the house rule.** A page earns its place by changing what the reader can do on their own machine. Theory appears only where it changes what they type — an analogy that makes `PATH` click is doing work; a paragraph on how a shell parses tokens is not. This is an *engineering* curriculum: the goal is someone who can clone a project, run it, debug it, and ship a change.
 
-**It is a sequenced curriculum, not a topic library.** Content is ordered so each section assumes the previous one. As of 2026-11-15 the sequence is:
+**The curriculum has a guided core and optional references.** As of the revision 3.2 implementation branch:
 
-**The toolchain**
+1. computing-fundamentals (order 0): four lessons and checkpoint.
+2. foundations (order 1): ten engineering lessons with platform-specific setup, WSL, Git and debugging.
+3. first-project (order 3): two required contribution lessons; original authoring/troubleshooting pages are references.
+4. software-engineering (order 4): shared JavaScript/TypeScript, web, HTTP/API, SQL/NoSQL, one of SvelteKit / React + Vite / Next.js, and test/ship. The local backend exercise is optional.
+5. python (order 20) and ai-engineering (order 21): electives.
+6. Original terminal, environment, package-manager and Git sections (orders 100–103): reference material. Preserve every established route.
 
-1. `terminal-basics` (order 2) — plus two platform sub-tracks, `unix` (7) and `windows` (8)
-2. `virtual-environments` (3)
-3. `package-managers` (4)
-
-**Using it**
-
-4. `version-control` (5)
-5. `first-project` (6)
-
-**Building with it**
-
-6. `python` (7)
-7. `ai-engineering` (8)
-
-Order 1 is reserved for a future `ide` section.
-
-Sections chain deliberately: terminal ends on `PATH` because that's what makes virtual environments legible; version control comes after the toolchain because it's a tool, not a topic. Preserve that when adding content — the front of each section should be reachable from the end of the previous one.
-
-`first-project` is the payoff — it walks the reader through cloning, running, modifying and contributing to **this site**. Keep it working; it's the section that turns the rest into something real.
-
-`ai-engineering` is the division's namesake and the end of the current sequence: it assumes a terminal, an environment, `uv`, git, and Python all at once. Don't move it earlier.
+The learner is a beginner. Teach the transferable concepts once and link to the reference library when depth is needed. A quiz is a non-blocking formative self-check, not a credential. Keep the website database-free; code samples for learner projects can teach persistence separately.
 
 ## Hard constraints — do not deviate without asking
 
@@ -155,6 +140,17 @@ Available globally in any `.mdx` file — no import needed.
 | `<CommandTabs>` | `label`, `mac`, `linux`, `windows`, `windowsNote` | Any command that differs per platform. Auto-selects the reader's OS. |
 | `<CheckYourself>` | `question`; children = the answer | End-of-section recall. Deliberately unscored. |
 | `<FileSystemExplorer>` | none | Interactive directory tree + terminal. Used on `navigating-the-filesystem` to show what `pwd`, `ls`, `cd` actually do. |
+| `<ComputerSimulator />` | none | Schematic open/edit/save/power-loss exercise; no real device access. |
+| `<ProgramStepper />` | none | Fixed program traces and a typo example; never executes source code. |
+| `<LocalhostSimulator />` | none | Fixed request/response simulation; never uses the network. |
+| `<Quiz>` | `title?`, `questionsJson`: literal JSON string encoding an array of IDs, prompt, options, answerId, explanation and optional reviewHref | Formative self-check with feedback and unlimited retries; no account or score storage. |
+| `<WorkflowExplorer topic="wsl" />` | topic: wsl, dependencies or git (literal string) | Platform/workflow schematic with selectable stages. |
+| `<ApiPlayground />` | none | Fixed method/path/body fixture and HTTP response; no network. |
+| `<DatabaseExplorer />` | none | Temporary local CRUD with relational/document representations; no live database. |
+
+The Phase 0 lessons are now integrated under content/computing-fundamentals on the implementation branch. The earlier preview is historical. Keep the actual curriculum in content/. Keep static worked examples and text-only alternatives.
+
+`next-mdx-remote` v6 blocks JavaScript expressions in MDX by default, including array/object JSX attributes. Keep this protection enabled. Pass quiz data as a quoted JSON string (`questionsJson='[...]'`), never `questions={[...]}`. Escape ampersands and the enclosing quote with HTML entities; the component validates decoded JSON before grading. Run the MDX regression test in `scripts/phase0-mdx.test.mjs` alongside the content check.
 
 ### When to use `.mdx`
 

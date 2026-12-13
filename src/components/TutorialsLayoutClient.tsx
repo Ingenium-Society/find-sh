@@ -14,7 +14,8 @@ export default function TutorialsLayoutClient({ tree, children }: TutorialsLayou
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-white dark:bg-zinc-950">
+    <div className="flex h-dvh overflow-hidden bg-white dark:bg-zinc-950"
+      onKeyDown={event => { if (event.key === "Escape") setSidebarOpen(false); }}>
       {/* Mobile Sidebar Overlay */}
       {sidebarOpen && (
         <div
@@ -25,8 +26,8 @@ export default function TutorialsLayoutClient({ tree, children }: TutorialsLayou
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-72 bg-zinc-50 dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-800 flex flex-col transition-transform duration-300 md:static md:translate-x-0 ${
-          sidebarOpen ? 'translate-x-0' : '-translate-x-full'
+        className={`fixed inset-y-0 left-0 z-50 w-72 bg-zinc-50 dark:bg-zinc-900 border-r border-zinc-200 dark:border-zinc-800 flex flex-col transition-transform duration-300 md:static md:translate-x-0 md:visible ${
+          sidebarOpen ? 'translate-x-0 visible' : '-translate-x-full invisible'
         }`}
       >
         <div className="p-4 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between">
@@ -47,7 +48,7 @@ export default function TutorialsLayoutClient({ tree, children }: TutorialsLayou
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-4">
-          <FileTree nodes={tree} />
+          <FileTree nodes={tree} onNavigate={() => setSidebarOpen(false)} />
         </div>
       </aside>
 
@@ -59,6 +60,7 @@ export default function TutorialsLayoutClient({ tree, children }: TutorialsLayou
             onClick={() => setSidebarOpen(true)}
             className="text-zinc-700 dark:text-zinc-300 font-medium flex items-center gap-2"
             aria-label="Open Menu"
+            aria-expanded={sidebarOpen}
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
@@ -70,7 +72,7 @@ export default function TutorialsLayoutClient({ tree, children }: TutorialsLayou
           </Link>
         </header>
 
-        <main className="flex-1 overflow-y-auto p-6 md:p-12">
+        <main className="flex-1 min-w-0 overflow-y-auto p-4 md:p-12">
           <div className="max-w-3xl mx-auto">
             {children}
           </div>

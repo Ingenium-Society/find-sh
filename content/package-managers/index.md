@@ -3,7 +3,7 @@ title: "Package Managers"
 category: "Dependencies"
 difficulty: "beginner"
 updatedAt: "2026-09-21"
-order: 4
+order: 102
 ---
 
 # Package Managers

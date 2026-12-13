@@ -2,60 +2,23 @@
 title: "Your First Project"
 category: "Project"
 difficulty: "beginner"
-updatedAt: "2026-09-21"
-order: 6
+updatedAt: "2026-12-13"
+order: 3
 ---
 
 # Your First Project
 
-Every section before this one taught a tool. This one uses all of them at once, on a real project, to produce something real.
+Your first contribution is a real, reviewable improvement to **this website**. The core path is two lessons. You do not need to learn the framework first.
 
-The project is **this website**.
+| Lesson | Result |
+| --- | --- |
+| [C1 — Run and understand the project](/tutorials/first-project/get-it-running) | Local site running; a small Markdown change verified |
+| [C2 — Ship a meaningful contribution](/tutorials/first-project/ship-it) | Branch, checked diff, commit, pull request |
 
-## Why this one
+Prerequisites: [Computing Fundamentals](/tutorials/computing-fundamentals), [Engineering Foundations](/tutorials/foundations), Node and Git in your chosen shell. If access is unavailable, complete the same exercise in a mentor-approved practice repository.
 
-You're already reading it, which means you already care whether it works. That's the most reliable motivation there is — and it's more useful than a contrived exercise you'd abandon halfway through.
+The original [Markdown authoring guide](/tutorials/first-project/change-something) and [troubleshooting guide](/tutorials/first-project/when-it-breaks) are optional references. Do not make up new tutorial topics just to submit a PR; identify a real typo, unclear instruction or broken link.
 
-It also exercises the entire toolchain:
+## Next
 
-| Skill | Where you use it |
-|---|---|
-| Terminal | cloning, installing, running the dev server |
-| Package managers | `npm install` reconstructs the project from its lockfile |
-| Environments | `node_modules` — the mandatory isolated environment |
-| Version control | branch, commit, push |
-| Collaboration | open a pull request |
-
-And it's not a toy. This is the actual repository the club maintains. A page you add here is a page future members read.
-
-## What you'll have at the end
-
-- The site running locally on your machine
-- A new tutorial page you wrote, appearing in the sidebar
-- A pull request open against the club repository
-
-## What you need first
-
-- A terminal you can use — [Terminal Basics](/tutorials/terminal-basics)
-- Node installed. Check:
-
-```bash
-node --version
-```
-
-If that prints `command not found`, install Node from [nodejs.org](https://nodejs.org) or via `brew install node`.
-
-You do **not** need to know JavaScript. You won't be writing any. The site's content is markdown, and this project is about the toolchain, not the language.
-
-## What's in this section
-
-- **[Get It Running](/tutorials/first-project/get-it-running)** — clone, install, start the dev server
-- **[Change Something](/tutorials/first-project/change-something)** — add a page and watch it appear
-- **[Ship It](/tutorials/first-project/ship-it)** — branch, commit, push, open a pull request
-- **[When It Breaks](/tutorials/first-project/when-it-breaks)** — the errors you'll hit, and what they mean
-
-## A note on scope
-
-Work through it in order. The pages build on each other, and the third one assumes the second one worked.
-
-If you get stuck, that's expected — the last page exists for exactly that reason. Look up the error there before asking anyone. Being able to resolve your own environment problems is most of what separates someone who can build things from someone who can't.
+[Run and understand the project](/tutorials/first-project/get-it-running)

@@ -132,3 +132,18 @@ lineage — different shell language, path syntax, and conventions. Unix gets th
 macOS and Linux are variations on the same thing. Both tracks exist; they are not the same size
 because they are not solving the same size of problem.
 
+
+## 15. Curriculum v3.2 — integrated web-first revision (review branch)
+
+See [curriculum specification](docs/CURRICULUM_REVISION.md), [learning experience plan](docs/LEARNING_EXPERIENCE_PLAN.md), [sources](docs/SOURCES.md) and [preview instructions](docs/phase-0-preview/README.md).
+
+- [x] Draft four computing lessons, module introduction and checkpoint.
+- [x] Implement initial pure learning models, reusable quiz and three browser-local simulators; reuse existing FileSystemExplorer.
+- [x] Prepare MDX wiring and a guarded local staging script.
+- [x] Phase 0 pilot passed content validation, lint, production build and route smoke tests in run 48799151082.
+- [x] Integrate the four Phase 0 lessons and checkpoint, ten foundation lessons, WSL setup, two contribution lessons, and shared web / SQL / NoSQL / three framework paths into content/.
+- [x] Add WSL/dependency/Git workflow visualizers, API and database simulators, and module self-checks.
+- [ ] Re-run automated checks for the integrated revision and verify browser/keyboard/mobile interactions.
+- [ ] Compare production transfer and client bundle sizes; confirm no network activity from simulation controls.
+- [ ] Pilot with beginner members, then approve release; verify actual hosting usage and iterate.
+- [ ] Later electives: optional local progress, binary explorer and AI fixture simulator if pilot feedback warrants them.

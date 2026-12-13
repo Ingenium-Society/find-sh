@@ -1,0 +1,174 @@
+---
+title: "Test, document and ship"
+category: "Software Engineering"
+difficulty: "beginner"
+updatedAt: "2026-12-13"
+order: 14
+---
+
+# Test, document and ship
+
+A project is finished enough to share when someone else can run it, understand its purpose and verify its key behavior.
+
+## Test the task board
+
+| Test | Expected result |
+| --- | --- |
+| Load valid fixture | Two tasks appear |
+| Toggle a task | Completion and open count update |
+| Missing or invalid fixture | An understandable error, not a silent failure |
+| Reload fixture | Original fixture is loaded again |
+| Narrow screen and keyboard | Controls and text remain usable |
+| Build | Production build succeeds |
+
+For the optional backend test valid/invalid POST, GET and persistence across restart. Do not claim the frontend has shared persistence if it only updates memory.
+
+## README and contribution
+
+Record the project goal, chosen framework, runtime version, install/run/build instructions, test results, limitations and next steps. Commit source and lockfile but not node_modules, build output, secret files or practice database files with sensitive data.
+
+```bash
+npm run build
+git status
+git diff
+```
+
+Use the framework's documented build and preview commands. For a static Vite frontend, deploy its built assets to an approved static host if desired. For SvelteKit select an appropriate adapter; for Next.js choose a host supporting the features your project uses, or configure static export only for compatible apps. Hosting plans and eligibility vary; confirm them with your mentor. A local demo is sufficient. Do not buy hosting, expose an unauthenticated backend, or publish real student data.
+
+**Final project:** choose a small club-related problem, scope it to one user flow, build it in one stack, test it, document it, and present a working demo. You may collaborate early rather than waiting to complete the whole library.
+
+## Module self-check
+
+<Quiz title="Test, document and ship — self-check" questionsJson='[
+  {
+    "id": "q1",
+    "prompt": "What is Vite?",
+    "options": [
+      {
+        "id": "0",
+        "label": "A relational database"
+      },
+      {
+        "id": "1",
+        "label": "A UI framework by itself"
+      },
+      {
+        "id": "2",
+        "label": "A development and build tool"
+      }
+    ],
+    "answerId": "2",
+    "explanation": "It works with frameworks such as React and Svelte.",
+    "reviewHref": "/tutorials/software-engineering/test-and-ship"
+  },
+  {
+    "id": "q2",
+    "prompt": "Where should API keys live?",
+    "options": [
+      {
+        "id": "0",
+        "label": "In browser JavaScript"
+      },
+      {
+        "id": "1",
+        "label": "In appropriate server-side configuration"
+      },
+      {
+        "id": "2",
+        "label": "In the public README"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "Clients cannot keep shipped credentials secret.",
+    "reviewHref": "/tutorials/software-engineering/test-and-ship"
+  },
+  {
+    "id": "q3",
+    "prompt": "What is a component?",
+    "options": [
+      {
+        "id": "0",
+        "label": "A reusable UI unit"
+      },
+      {
+        "id": "1",
+        "label": "A GitHub password"
+      },
+      {
+        "id": "2",
+        "label": "A database server"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "Components can receive inputs and display UI.",
+    "reviewHref": "/tutorials/software-engineering/test-and-ship"
+  },
+  {
+    "id": "q4",
+    "prompt": "A browser-only task board refresh loses changes. Why?",
+    "options": [
+      {
+        "id": "0",
+        "label": "It must be a Git failure"
+      },
+      {
+        "id": "1",
+        "label": "Its state was temporary"
+      },
+      {
+        "id": "2",
+        "label": "SQL is mandatory for every page"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "Browser state is not persistent shared storage.",
+    "reviewHref": "/tutorials/software-engineering/test-and-ship"
+  },
+  {
+    "id": "q5",
+    "prompt": "What should you verify before sharing?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Only whether the logo looks nice"
+      },
+      {
+        "id": "1",
+        "label": "Only the number of files"
+      },
+      {
+        "id": "2",
+        "label": "User flows, error cases, build and README"
+      }
+    ],
+    "answerId": "2",
+    "explanation": "A working, reproducible project is the goal.",
+    "reviewHref": "/tutorials/software-engineering/test-and-ship"
+  }
+]' />
+
+<details>
+<summary>Text-only questions and answers</summary>
+
+1. **What is Vite?** A relational database / A UI framework by itself / A development and build tool. Answer: A development and build tool. It works with frameworks such as React and Svelte.
+
+2. **Where should API keys live?** In browser JavaScript / In appropriate server-side configuration / In the public README. Answer: In appropriate server-side configuration. Clients cannot keep shipped credentials secret.
+
+3. **What is a component?** A reusable UI unit / A GitHub password / A database server. Answer: A reusable UI unit. Components can receive inputs and display UI.
+
+4. **A browser-only task board refresh loses changes. Why?** It must be a Git failure / Its state was temporary / SQL is mandatory for every page. Answer: Its state was temporary. Browser state is not persistent shared storage.
+
+5. **What should you verify before sharing?** Only whether the logo looks nice / Only the number of files / User flows, error cases, build and README. Answer: User flows, error cases, build and README. A working, reproducible project is the goal.
+
+</details>
+
+## References & Further Reading
+
+- [Vite — Static deployment](https://vite.dev/guide/static-deploy)
+- [SvelteKit — Adapters](https://svelte.dev/docs/kit/adapters)
+- [Next.js — Static exports](https://nextjs.org/docs/app/guides/static-exports)
+- [GitHub Docs — Hello World](https://docs.github.com/en/get-started/using-github/hello-world)
+
+## Next
+
+Choose an independent or club project. You can also explore [Python](/tutorials/python) and [AI Engineering](/tutorials/ai-engineering) when relevant.
