@@ -1,148 +1,56 @@
 ---
-title: "Ship It"
+title: "C2 — Ship a meaningful contribution"
 category: "Project"
 difficulty: "beginner"
-updatedAt: "2026-09-21"
+updatedAt: "2026-12-13"
 order: 3
 ---
 
-# Ship It
+# C2 — Ship a meaningful contribution
 
-Your page works locally. Now get it into the real repository so everyone can read it.
+Your change works locally. Now make it reviewable.
 
-This is the last step, and it's the one that turns "I followed a tutorial" into "I contributed to a project."
-
-## First: you need your own copy
-
-You cloned `Ingenium-Society/find-sh` directly. You can read it and run it, but you **cannot push to it** — it's the club's repository, and you don't have write access.
-
-That's not a restriction to work around. It's how open collaboration works: you make your own copy, change that, then ask for your changes to be pulled in.
-
-**Fork it.** On GitHub, go to [github.com/Ingenium-Society/find-sh](https://github.com/Ingenium-Society/find-sh) and click **Fork** (top right). You now have your own copy at `github.com/YOUR-USERNAME/find-sh`.
-
-## Point your local copy at your fork
-
-Your local repository still points at the club's. Rename that to `upstream`, and add your fork as `origin`:
+1. Check your branch and inspect the diff:
 
 ```bash
-git remote rename origin upstream
-git remote add origin https://github.com/YOUR-USERNAME/find-sh.git
-git remote -v
-```
-
-```
-origin    https://github.com/YOUR-USERNAME/find-sh.git (fetch)
-origin    https://github.com/YOUR-USERNAME/find-sh.git (push)
-upstream  https://github.com/Ingenium-Society/find-sh.git (fetch)
-upstream  https://github.com/Ingenium-Society/find-sh.git (push)
-```
-
-`origin` is where your work goes. `upstream` is where everyone else's work comes from. Your local changes are untouched — only the destinations changed.
-
-## Make a branch
-
-Never commit straight to `main`. A branch keeps your change separate and lets you have more than one contribution in progress.
-
-```bash
-git switch -c add-markdown-basics
-```
-
-Name it after what it does. That name is the first thing a reviewer sees.
-
-## Commit
-
-Check what you changed:
-
-```bash
+git branch --show-current
 git status
 git diff
 ```
 
-You should see only your new file. If you see anything else — a `.env`, `node_modules`, editor files — stop and check `.gitignore` before committing. See [Git Basics](/tutorials/version-control/git-basics).
+You should be on improve-tutorial or another descriptive feature branch, not main. If you accidentally edited main but have not committed, create a branch with `git switch -c improve-tutorial` before committing. Inspect every changed file. Do not include credentials, generated files or personal student data.
 
-Stage and commit:
-
-```bash
-git add content/markdown-basics/
-git commit -m "Add markdown basics section"
-```
-
-Write a message that says what the change does. "Add markdown basics section" is good. "update" is not.
-
-## Push
+2. Validate the content and project:
 
 ```bash
-git push -u origin add-markdown-basics
+npm run check:content
+npm run lint
+npm run build
 ```
 
-```
-remote:
-remote: Create a pull request for 'add-markdown-basics' on GitHub by visiting:
-remote:      https://github.com/YOUR-USERNAME/find-sh/pull/new/add-markdown-basics
-remote:
-```
+Use npm.cmd on native Windows if needed. If any check fails, read the error; ask a mentor rather than claiming it passed. The [troubleshooting guide](/tutorials/first-project/when-it-breaks) covers common issues.
 
-If you're prompted for a password, your GitHub password won't work. You need a personal access token or an SSH key — see [Collaborating with Remotes](/tutorials/version-control/collaborating-with-remotes).
-
-## Open the pull request
-
-Click the link GitHub printed, or go to the repository and click **Compare & pull request**.
-
-Write a description covering:
-
-- **What** you added
-- **Why** it belongs on the site
-- **Anything you're unsure about** — reviewers would rather hear it now
-
-Then submit.
-
-## What happens next
-
-Someone reviews it. They might approve and merge it straight away, or leave comments asking for changes.
-
-**Comments are not rejection.** They're the normal process. If changes are requested:
+3. Stage the intended file (replace the example path with the actual file you edited), inspect the staged diff and commit:
 
 ```bash
-# make the edits
-git add content/markdown-basics/
-git commit -m "Clarify the headings example"
-git push
+git add content/index.md
+git diff --cached
+git commit -m "Clarify tutorial instructions"
+git remote -v
+git push -u origin improve-tutorial
 ```
 
-That's it — the pull request updates itself. You don't open a new one.
+Your origin must be your fork or an authorized club remote. Do not use force push. Authenticate through GitHub's supported credentials; never put a token into a command example or commit.
 
-Once merged, your page is live on the site, and your name is permanently in the project's history.
+4. Open a pull request on GitHub targeting the club's main branch. State the problem, your change, verification results and any limitations. Respond to feedback with additional commits on the same branch.
 
-## The whole flow, in one block
+**Contributor checkpoint:** a reviewable PR or mentor-approved local branch and diff, plus evidence that you ran the relevant checks. A pending review is still a valid learning outcome; merging is not required.
 
-```bash
-# fork on GitHub first, then:
-git remote rename origin upstream
-git remote add origin https://github.com/YOUR-USERNAME/find-sh.git
+## References & Further Reading
 
-git switch -c my-change
-# ... edit files ...
-git add .
-git commit -m "Describe the change"
-git push -u origin my-change
-# ... open the pull request ...
-```
-
-That's the loop for contributing to any project on GitHub. The commands don't change; only the repository does.
-
-## Next time
-
-Before starting something new, sync with the club's latest code:
-
-```bash
-git switch main
-git fetch upstream
-git merge upstream/main
-git push origin main
-```
-
-Then branch again. Skipping this is how you end up with conflicts against changes that were merged weeks ago.
+- [GitHub Docs — Creating a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request)
+- [GitHub Docs — Hello World](https://docs.github.com/en/get-started/using-github/hello-world)
 
 ## Next
 
-**[When It Breaks](/tutorials/first-project/when-it-breaks)** — what to do when a command fails.
+Choose a small web project with your mentor. If you get stuck, use [When It Breaks](/tutorials/first-project/when-it-breaks).

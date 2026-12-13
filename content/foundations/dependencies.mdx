@@ -1,0 +1,185 @@
+---
+title: "Dependencies and configuration"
+category: "Engineering Foundations"
+difficulty: "beginner"
+updatedAt: "2026-12-13"
+order: 6
+---
+
+# Dependencies and configuration
+
+**Outcome:** distinguish a manifest, lockfile, installed packages and a runtime. In your hello-project, create a lockfile using npm:
+
+```bash
+npm install
+npm ci
+npm start
+```
+
+Use `npm.cmd` instead of `npm` in native PowerShell if required by policy. This example has no external dependencies; npm still records its manifest and lockfile. In a real project the package manager resolves dependencies and installs them locally into `node_modules`. It does not run your application merely by installing packages.
+
+- `npm install` creates or updates the dependency tree/lockfile when intentionally changing a project.
+- `npm ci` installs an existing compatible lockfile exactly and clears/recreates the installed dependency tree.
+- `npm start` or `npm run dev` invokes a script.
+
+Use a project-local environment. Python projects solve similar isolation problems using tools such as uv; do not install them until needed.
+
+## Configuration and secrets
+
+An environment variable is named configuration available to a process. In your JavaScript file try:
+
+```javascript
+console.log(process.env.APP_NAME ?? "Practice app");
+```
+
+Set a harmless value for this terminal session:
+
+```bash
+export APP_NAME="Ingenium"
+npm start
+```
+
+Native PowerShell:
+
+```powershell
+$env:APP_NAME = "Ingenium"
+npm.cmd start
+```
+
+Do not use real API keys for this exercise. Secrets belong on the server/in the appropriate environment, never in frontend code, screenshots or Git. A hidden file is not automatically private; add secret files to `.gitignore` before creating them. If a secret is exposed, revoke/rotate it first and ask a mentor for recovery.
+
+**Checkpoint:** explain why the lockfile should be shared but generated dependency folders should not be committed. For details see [npm and package.json](/tutorials/package-managers/npm-and-package-json) and [Node and node_modules](/tutorials/virtual-environments/node-and-node-modules).
+
+## Module self-check
+
+<Quiz title="Dependencies and configuration — self-check" questionsJson='[
+  {
+    "id": "q1",
+    "prompt": "Which file records dependency versions for a repeatable npm installation?",
+    "options": [
+      {
+        "id": "0",
+        "label": "README"
+      },
+      {
+        "id": "1",
+        "label": "package-lock.json"
+      },
+      {
+        "id": "2",
+        "label": "A browser tab"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "The lockfile records the resolved dependency tree.",
+    "reviewHref": "/tutorials/foundations/dependencies"
+  },
+  {
+    "id": "q2",
+    "prompt": "Which command installs from an existing compatible lockfile?",
+    "options": [
+      {
+        "id": "0",
+        "label": "npm ci"
+      },
+      {
+        "id": "1",
+        "label": "git push"
+      },
+      {
+        "id": "2",
+        "label": "node --version"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "npm ci performs a clean locked installation.",
+    "reviewHref": "/tutorials/foundations/dependencies"
+  },
+  {
+    "id": "q3",
+    "prompt": "Where should a private API key go?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Public JavaScript"
+      },
+      {
+        "id": "1",
+        "label": "A public screenshot"
+      },
+      {
+        "id": "2",
+        "label": "Server-side environment configuration"
+      }
+    ],
+    "answerId": "2",
+    "explanation": "Never expose credentials to frontend clients.",
+    "reviewHref": "/tutorials/foundations/dependencies"
+  },
+  {
+    "id": "q4",
+    "prompt": "What does npm start do?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Runs a named project script"
+      },
+      {
+        "id": "1",
+        "label": "Updates the operating system"
+      },
+      {
+        "id": "2",
+        "label": "Uploads every file"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "It runs the manifest&apos;s start script.",
+    "reviewHref": "/tutorials/foundations/dependencies"
+  },
+  {
+    "id": "q5",
+    "prompt": "Why exclude node_modules from Git?",
+    "options": [
+      {
+        "id": "0",
+        "label": "It contains your only source code"
+      },
+      {
+        "id": "1",
+        "label": "It is reproducible from project manifests"
+      },
+      {
+        "id": "2",
+        "label": "It is the remote repository"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "Generated dependencies can be reinstalled.",
+    "reviewHref": "/tutorials/foundations/dependencies"
+  }
+]' />
+
+<details>
+<summary>Text-only questions and answers</summary>
+
+1. **Which file records dependency versions for a repeatable npm installation?** README / package-lock.json / A browser tab. Answer: package-lock.json. The lockfile records the resolved dependency tree.
+
+2. **Which command installs from an existing compatible lockfile?** npm ci / git push / node --version. Answer: npm ci. npm ci performs a clean locked installation.
+
+3. **Where should a private API key go?** Public JavaScript / A public screenshot / Server-side environment configuration. Answer: Server-side environment configuration. Never expose credentials to frontend clients.
+
+4. **What does npm start do?** Runs a named project script / Updates the operating system / Uploads every file. Answer: Runs a named project script. It runs the manifest's start script.
+
+5. **Why exclude node_modules from Git?** It contains your only source code / It is reproducible from project manifests / It is the remote repository. Answer: It is reproducible from project manifests. Generated dependencies can be reinstalled.
+
+</details>
+
+## References & Further Reading
+
+- [npm — npm ci](https://docs.npmjs.com/cli/v11/commands/npm-ci/)
+- [GitHub — Removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+
+## Next
+
+[Track a change with Git](/tutorials/foundations/git-essentials)

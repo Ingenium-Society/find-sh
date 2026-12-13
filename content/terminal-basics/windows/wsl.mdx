@@ -2,7 +2,7 @@
 title: "WSL"
 category: "Terminal"
 difficulty: "beginner"
-updatedAt: "2026-09-21"
+updatedAt: "2026-12-13"
 order: 4
 ---
 
@@ -10,11 +10,11 @@ order: 4
 
 **Windows Subsystem for Linux** runs a real Linux environment inside Windows. Not a translation layer, not an emulator — an actual Linux kernel, in a lightweight virtual machine, integrated with your Windows filesystem.
 
-For following this site, it's the option that removes the most friction.
+For following this site, WSL 2 with Ubuntu is the recommended Windows workflow, not a requirement. Start with the [platform setup guide](/tutorials/foundations/setup). If a managed device blocks virtualization or administrator access, use the approved native Windows fallback.
 
 ## Why it's worth installing
 
-Every command on this site works **as written**:
+Most Linux shell examples work as written in WSL when the corresponding tools are installed:
 
 ```bash
 source .venv/bin/activate       # works
@@ -23,7 +23,7 @@ export PATH="$HOME/bin:$PATH"   # works
 sudo apt install jq             # works
 ```
 
-Without WSL, each of those needs a Windows translation. With it, the macOS/Linux tab in every `CommandTabs` block is correct for you, and you stop mentally converting between two dialects.
+Without WSL, each of those needs a Windows translation. With it, select the Linux tab in command examples. The browser may detect Windows even though your development shell is Linux.
 
 It also matters for tooling. Most open-source projects assume a Unix shell. Docker, Make, shell scripts, and CI configs are all written for it. WSL means your machine matches what the project expects.
 
@@ -54,7 +54,7 @@ Then open it:
 wsl
 ```
 
-You're now in a Linux shell. Your prompt changes to something like `you@DESKTOP:/mnt/c/Users/you$`.
+You're now in a Linux shell. Your prompt may show a Windows-mounted directory. Run `cd ~` and `pwd` before making project folders; do not work in `/mnt/c/Windows/System32`.
 
 <Callout variant="note" title="Other distributions">
 
@@ -82,7 +82,7 @@ This is the part that confuses people. WSL has **two filesystems**:
 
 <Callout variant="danger" title="Keep your projects in the Linux filesystem">
 
-Working across `/mnt/c/` is dramatically slower — often 5–10× for file-heavy operations. A `npm install` that takes 20 seconds in `/home/you/projects` can take minutes in `/mnt/c/Users/you/projects`.
+File-heavy Linux tooling may be slower when working across `/mnt/c/`; actual performance varies by hardware and workload. Prefer the Linux filesystem.
 
 **Put projects in `~/projects` inside WSL**, not in your Windows folders.
 
@@ -204,7 +204,7 @@ WSL isn't always the answer:
 | You're editing a file in `C:\` from WSL | Fine, but slow for heavy work |
 | A GUI application | Native — WSL is for CLI work |
 
-For web development, Python, Node, Docker, and anything in this curriculum, WSL is the better default.
+For this curriculum, WSL is the recommended Windows default if permitted. Install Node and Git using the [setup guide](/tutorials/foundations/setup); install Python/uv only when your project needs it.
 
 ## Quick reference
 
@@ -220,6 +220,12 @@ For web development, Python, Node, Docker, and anything in this curriculum, WSL 
 | Open VS Code | `code .` from inside WSL |
 | Keep projects | `~/projects` — not `/mnt/c/` |
 | Avoid line-ending problems | `git config --global core.autocrlf input` |
+
+## References & Further Reading
+
+- [Microsoft — Install WSL](https://learn.microsoft.com/windows/wsl/install)
+- [Microsoft — WSL development environment](https://learn.microsoft.com/en-us/windows/wsl/setup/environment)
+- [VS Code — Develop in WSL](https://code.visualstudio.com/docs/remote/wsl)
 
 ## Where to go next
 

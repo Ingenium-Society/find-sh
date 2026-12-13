@@ -1,0 +1,169 @@
+---
+title: "Collaborate with GitHub"
+category: "Engineering Foundations"
+difficulty: "beginner"
+updatedAt: "2026-12-13"
+order: 8
+---
+
+# Collaborate with GitHub
+
+A local branch is not automatically online. A remote is a named URL for another repository. A pull request (PR) asks reviewers to consider a branch's changes.
+
+```text
+Working files -> Stage -> Local commit -> Push to your remote
+                                           |
+                                      Pull request
+                                           |
+                                      Review / merge
+```
+
+In a repository with a remote, `git remote -v` lists fetch and push destinations; `git fetch` retrieves remote history without changing your working files. Pull incorporates changes into your current branch. Push sends your commits to an authorized remote.
+
+For your first contribution, fork the club repository if you do not have write access. Clone your fork, keep the club repository as an upstream remote, create a branch, and push only that branch. The [first project](/tutorials/first-project) walks through the real commands. Do not attempt to push your disposable local practice repository to the club.
+
+Before you commit or push:
+
+```bash
+git status
+git diff
+git diff --cached
+```
+
+A PR should state what changed, why, how you checked it and known limitations. Review feedback is part of collaboration. If two branches edit the same lines, Git may require a merge-conflict resolution. Read the conflicting versions and ask for review; don't force push or blindly choose one side. If you lack an account, demonstrate the local branch and diff to a mentor.
+
+**Checkpoint:** draw or explain the path from local edit to pull request. See [Collaborating with remotes](/tutorials/version-control/collaborating-with-remotes) and [Undoing changes](/tutorials/version-control/undoing-changes).
+
+## Module self-check
+
+<Quiz title="Collaborate with GitHub — self-check" questionsJson='[
+  {
+    "id": "q1",
+    "prompt": "What does git add do?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Publishes a website"
+      },
+      {
+        "id": "1",
+        "label": "Selects changes for the next commit"
+      },
+      {
+        "id": "2",
+        "label": "Deletes history"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "Staging prepares the snapshot.",
+    "reviewHref": "/tutorials/foundations/github-collaboration"
+  },
+  {
+    "id": "q2",
+    "prompt": "What does a commit record?",
+    "options": [
+      {
+        "id": "0",
+        "label": "A snapshot of staged changes"
+      },
+      {
+        "id": "1",
+        "label": "Your GitHub password"
+      },
+      {
+        "id": "2",
+        "label": "Every future change"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "A commit is a point in history.",
+    "reviewHref": "/tutorials/foundations/github-collaboration"
+  },
+  {
+    "id": "q3",
+    "prompt": "Which command shows changes staged for a commit?",
+    "options": [
+      {
+        "id": "0",
+        "label": "git push"
+      },
+      {
+        "id": "1",
+        "label": "npm ci"
+      },
+      {
+        "id": "2",
+        "label": "git diff --cached"
+      }
+    ],
+    "answerId": "2",
+    "explanation": "Inspect what you are about to commit.",
+    "reviewHref": "/tutorials/foundations/github-collaboration"
+  },
+  {
+    "id": "q4",
+    "prompt": "You lack write access to a public project. What is appropriate?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Force push"
+      },
+      {
+        "id": "1",
+        "label": "Fork and submit a PR"
+      },
+      {
+        "id": "2",
+        "label": "Share another member&apos;s token"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "A fork provides an authorized contribution path.",
+    "reviewHref": "/tutorials/foundations/github-collaboration"
+  },
+  {
+    "id": "q5",
+    "prompt": "What should a PR include?",
+    "options": [
+      {
+        "id": "0",
+        "label": "What changed, why and verification"
+      },
+      {
+        "id": "1",
+        "label": "Only a vague title"
+      },
+      {
+        "id": "2",
+        "label": "Private credentials"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "Reviewers need context and evidence.",
+    "reviewHref": "/tutorials/foundations/github-collaboration"
+  }
+]' />
+
+<details>
+<summary>Text-only questions and answers</summary>
+
+1. **What does git add do?** Publishes a website / Selects changes for the next commit / Deletes history. Answer: Selects changes for the next commit. Staging prepares the snapshot.
+
+2. **What does a commit record?** A snapshot of staged changes / Your GitHub password / Every future change. Answer: A snapshot of staged changes. A commit is a point in history.
+
+3. **Which command shows changes staged for a commit?** git push / npm ci / git diff --cached. Answer: git diff --cached. Inspect what you are about to commit.
+
+4. **You lack write access to a public project. What is appropriate?** Force push / Fork and submit a PR / Share another member's token. Answer: Fork and submit a PR. A fork provides an authorized contribution path.
+
+5. **What should a PR include?** What changed, why and verification / Only a vague title / Private credentials. Answer: What changed, why and verification. Reviewers need context and evidence.
+
+</details>
+
+## References & Further Reading
+
+- [GitHub Docs — Hello World](https://docs.github.com/en/get-started/using-github/hello-world)
+- [Pro Git — Working with Remotes](https://git-scm.com/book/en/v2/Git-Basics-Working-with-Remotes)
+
+## Next
+
+[Debug like an engineer](/tutorials/foundations/debugging)

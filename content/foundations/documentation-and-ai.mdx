@@ -1,0 +1,163 @@
+---
+title: "Work with documentation and AI"
+category: "Engineering Foundations"
+difficulty: "beginner"
+updatedAt: "2026-12-13"
+order: 10
+---
+
+# Work with documentation and AI
+
+Official documentation explains the supported tool behavior. A README explains this particular project. An AI assistant can help you interpret either, but it can invent commands, versions and explanations.
+
+Read the hello-project README, compare it to package.json, and run the documented command. If it fails, fix the instructions or code and check again.
+
+## A responsible help request
+
+Give the mentor or AI assistant:
+
+```text
+Goal: print the current house score.
+Expected: 5.
+Actual: ReferenceError for pionts.
+I tried: node hello.js in the project directory.
+Please explain the error and suggest one small fix.
+```
+
+Share only the minimum relevant code and error. Never include passwords, tokens, private student data or private repository content without permission. Do not run unexplained shell commands from an AI response. Verify against the official source, inspect the diff, and test the result yourself. You may complete every lesson without AI.
+
+**Checkpoint:** reproduce a small error, find the relevant official documentation, explain the fix in your own words, and verify it. Save a short note of what you learned.
+
+## Module self-check
+
+<Quiz title="Work with documentation and AI — self-check" questionsJson='[
+  {
+    "id": "q1",
+    "prompt": "What comes first when debugging?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Delete the whole project"
+      },
+      {
+        "id": "1",
+        "label": "Reproduce the failure"
+      },
+      {
+        "id": "2",
+        "label": "Install a random package"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "A repeatable failure gives evidence.",
+    "reviewHref": "/tutorials/foundations/documentation-and-ai"
+  },
+  {
+    "id": "q2",
+    "prompt": "Which makes a useful error report?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Expected result, actual result and steps"
+      },
+      {
+        "id": "1",
+        "label": "It does not work"
+      },
+      {
+        "id": "2",
+        "label": "A private token"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "Concrete details help isolate the cause.",
+    "reviewHref": "/tutorials/foundations/documentation-and-ai"
+  },
+  {
+    "id": "q3",
+    "prompt": "AI suggests an unfamiliar shell command. What should you do?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Run it as admin"
+      },
+      {
+        "id": "1",
+        "label": "Ignore the README"
+      },
+      {
+        "id": "2",
+        "label": "Understand and verify the command first"
+      }
+    ],
+    "answerId": "2",
+    "explanation": "Treat suggestions as untrusted until verified.",
+    "reviewHref": "/tutorials/foundations/documentation-and-ai"
+  },
+  {
+    "id": "q4",
+    "prompt": "What proves a proposed fix addresses a specific bug?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Re-running the failing case successfully"
+      },
+      {
+        "id": "1",
+        "label": "The assistant sounds confident"
+      },
+      {
+        "id": "2",
+        "label": "A longer commit message"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "Verify the original failure and relevant edge cases.",
+    "reviewHref": "/tutorials/foundations/documentation-and-ai"
+  },
+  {
+    "id": "q5",
+    "prompt": "What should you redact before asking for help?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Only whitespace"
+      },
+      {
+        "id": "1",
+        "label": "Credentials and private data"
+      },
+      {
+        "id": "2",
+        "label": "All error messages"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "Share useful context without disclosing secrets.",
+    "reviewHref": "/tutorials/foundations/documentation-and-ai"
+  }
+]' />
+
+<details>
+<summary>Text-only questions and answers</summary>
+
+1. **What comes first when debugging?** Delete the whole project / Reproduce the failure / Install a random package. Answer: Reproduce the failure. A repeatable failure gives evidence.
+
+2. **Which makes a useful error report?** Expected result, actual result and steps / It does not work / A private token. Answer: Expected result, actual result and steps. Concrete details help isolate the cause.
+
+3. **AI suggests an unfamiliar shell command. What should you do?** Run it as admin / Ignore the README / Understand and verify the command first. Answer: Understand and verify the command first. Treat suggestions as untrusted until verified.
+
+4. **What proves a proposed fix addresses a specific bug?** Re-running the failing case successfully / The assistant sounds confident / A longer commit message. Answer: Re-running the failing case successfully. Verify the original failure and relevant edge cases.
+
+5. **What should you redact before asking for help?** Only whitespace / Credentials and private data / All error messages. Answer: Credentials and private data. Share useful context without disclosing secrets.
+
+</details>
+
+## References & Further Reading
+
+- [GitHub — Removing sensitive data](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
+- [Node.js — Learning guide](https://nodejs.org/learn)
+
+## Next
+
+[Your first contribution](/tutorials/first-project)

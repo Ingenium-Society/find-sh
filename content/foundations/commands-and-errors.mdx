@@ -1,0 +1,172 @@
+---
+title: "Run commands and read errors"
+category: "Engineering Foundations"
+difficulty: "beginner"
+updatedAt: "2026-12-13"
+order: 4
+---
+
+# Run commands and read errors
+
+Commands have a name, arguments (what to act on) and often flags (how to act).
+
+```bash
+node --version
+git status
+```
+
+Here `node` and `git` are tools; `--version` is an option, while `status` is a Git subcommand. Run the following intentionally wrong commands in your practice folder:
+
+```bash
+cd missing-folder
+ingenium-not-a-command
+```
+
+Both are harmless. Read the error; do not repeat the same command without changing something. PowerShell reports similar errors in its own format.
+
+| Symptom | First check |
+| --- | --- |
+| No such file or directory | Current directory, spelling and whether the target exists |
+| Command not found | Installation and PATH |
+| Permission denied | Ownership, location and school policy |
+| Not a git repository | Whether you are in the intended project |
+
+Use `git --help` or `node --help` to find options. A running dev server normally occupies its terminal; press Ctrl+C to stop it normally. Open another terminal if you need to run a second command.
+
+## Practice
+
+Open a terminal in the wrong folder deliberately, try `cd missing-folder`, then use the path and listing commands to recover. Record the exact error and the reason. Revisit [Command flags](/tutorials/terminal-basics/commands-flags-and-help) or [PATH](/tutorials/terminal-basics/environment-variables-and-path) only when needed.
+
+## Module self-check
+
+<Quiz title="Run commands and read errors — self-check" questionsJson='[
+  {
+    "id": "q1",
+    "prompt": "What does pwd show in Bash?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Current directory"
+      },
+      {
+        "id": "1",
+        "label": "All installed programs"
+      },
+      {
+        "id": "2",
+        "label": "The GitHub remote"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "It prints the working directory.",
+    "reviewHref": "/tutorials/foundations/commands-and-errors"
+  },
+  {
+    "id": "q2",
+    "prompt": "What does cd .. do?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Delete the folder"
+      },
+      {
+        "id": "1",
+        "label": "Move to the parent directory"
+      },
+      {
+        "id": "2",
+        "label": "Install a dependency"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "It changes the working location.",
+    "reviewHref": "/tutorials/foundations/commands-and-errors"
+  },
+  {
+    "id": "q3",
+    "prompt": "A command reports no such file. First check?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Buy more RAM"
+      },
+      {
+        "id": "1",
+        "label": "Run as administrator"
+      },
+      {
+        "id": "2",
+        "label": "Current path and filename"
+      }
+    ],
+    "answerId": "2",
+    "explanation": "Locate the file before changing permissions.",
+    "reviewHref": "/tutorials/foundations/commands-and-errors"
+  },
+  {
+    "id": "q4",
+    "prompt": "How do you stop a foreground development server normally?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Ctrl+C"
+      },
+      {
+        "id": "1",
+        "label": "Close the laptop"
+      },
+      {
+        "id": "2",
+        "label": "Delete its project"
+      }
+    ],
+    "answerId": "0",
+    "explanation": "The terminal sends an interrupt.",
+    "reviewHref": "/tutorials/foundations/commands-and-errors"
+  },
+  {
+    "id": "q5",
+    "prompt": "A tool reports command not found. What is relevant?",
+    "options": [
+      {
+        "id": "0",
+        "label": "Screen resolution"
+      },
+      {
+        "id": "1",
+        "label": "Installation and PATH"
+      },
+      {
+        "id": "2",
+        "label": "File size"
+      }
+    ],
+    "answerId": "1",
+    "explanation": "The shell needs to locate an executable.",
+    "reviewHref": "/tutorials/foundations/commands-and-errors"
+  }
+]' />
+
+<details>
+<summary>Text-only questions and answers</summary>
+
+1. **What does pwd show in Bash?** Current directory / All installed programs / The GitHub remote. Answer: Current directory. It prints the working directory.
+
+2. **What does cd .. do?** Delete the folder / Move to the parent directory / Install a dependency. Answer: Move to the parent directory. It changes the working location.
+
+3. **A command reports no such file. First check?** Buy more RAM / Run as administrator / Current path and filename. Answer: Current path and filename. Locate the file before changing permissions.
+
+4. **How do you stop a foreground development server normally?** Ctrl+C / Close the laptop / Delete its project. Answer: Ctrl+C. The terminal sends an interrupt.
+
+5. **A tool reports command not found. What is relevant?** Screen resolution / Installation and PATH / File size. Answer: Installation and PATH. The shell needs to locate an executable.
+
+</details>
+
+## References & Further Reading
+
+- [Canonical — Linux command line tutorial](https://ubuntu.com/tutorials/command-line-for-beginners)
+- [Git documentation](https://git-scm.com/docs)
+
+## Next
+
+[What makes a project work?](/tutorials/foundations/project-anatomy)
