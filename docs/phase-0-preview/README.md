@@ -1,8 +1,10 @@
-# Phase 0 interactive preview — review branch only
+# Phase 0 interactive preview — historical archive
 
-This branch implements the reusable quiz and three new simulations in src/components/learning, registers them for MDX, and reuses FileSystemExplorer. The four lesson bodies, overview and checkpoint have been wired to the components here, outside content/ pending required validation. No original tutorial or deployment is changed.
+The original pilot implemented the reusable quiz and three new simulations in src/components/learning, registers them for MDX, and reuses FileSystemExplorer. The four lesson bodies, overview and checkpoint have been wired to the components here, outside content/ pending required validation. No original tutorial or deployment is changed.
 
-## Validate and preview locally
+The Phase 0 lessons now live under `content/computing-fundamentals` on the integrated implementation branch. Use the current content directly; do not run the historical staging script on an integrated checkout. The pilot's automated checks passed in run [48799151082](https://github.com/Ingenium-Society/find-sh/actions/runs/48799151082). Full integrated CI and learner pilot are separate.
+
+## Historical local preview instructions
 
 Use Node 22 LTS or a compatible newer supported Node version. With a clean checkout of this branch:
 

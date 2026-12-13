@@ -17,15 +17,23 @@ Ingenium Society Club is a student engineering club where members learn by build
 
 Members can browse the tutorials through a file-explorer-style interface with a collapsible folder tree and rendered Markdown previews.
 
-The reader we write for is a high-schooler who has never opened a terminal. The curriculum is **sequenced** — each section assumes the previous one — and it favours what you can build over what you can define.
+The reader we write for is a high-schooler who has never opened a terminal. The guided curriculum moves from computing fundamentals to engineering foundations, a first contribution and web development. Python/AI are electives; older tooling guides remain reference material. Learners choose one of SvelteKit, React + Vite or Next.js. Quizzes and interactive simulations run locally in the browser.
 
 ## Features
 
 - **File-explorer navigation**: a collapsible folder tree to move through topics quickly
-- **Sequenced curriculum**: sections build on each other, from the terminal to your first contribution
+- **Sequenced curriculum**: sections build on each other, from computing fundamentals through a first contribution and web development
 - **Markdown and MDX**: tutorials are written as `.md` files, with `.mdx` where a page needs an interactive component
 - **Content as code**: adding or updating a tutorial is just a commit to the repository
 - **Always available**: hosted on Vercel, no setup needed for readers
+
+## Curriculum and references
+
+- [Curriculum specification](docs/CURRICULUM_REVISION.md)
+- [Learning experience plan](docs/LEARNING_EXPERIENCE_PLAN.md)
+- [Official sources](docs/SOURCES.md)
+
+The website itself remains static and database-free. The optional learner SQLite exercise runs separately on the learner's own machine.
 
 ## Tech Stack
 
@@ -65,7 +73,7 @@ git clone https://github.com/Ingenium-Society/find-sh.git
 cd find-sh
 
 # 2. Install dependencies
-npm install
+npm ci
 
 # 3. Start the development server
 npm run dev

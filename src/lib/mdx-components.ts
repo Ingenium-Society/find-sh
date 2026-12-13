@@ -9,6 +9,7 @@ import LocalhostSimulator from '@/components/learning/LocalhostSimulator';
 import Quiz from '@/components/learning/Quiz';
 import ApiPlayground from '@/components/learning/ApiPlayground';
 import DatabaseExplorer from '@/components/learning/DatabaseExplorer';
+import WorkflowExplorer from '@/components/learning/WorkflowExplorer';
 
 /**
  * Components available globally inside any .mdx file in /content.
@@ -27,6 +28,7 @@ export const mdxComponents: MDXComponents = {
   Quiz,
   ApiPlayground,
   DatabaseExplorer,
+  WorkflowExplorer,
 };
 
 export default mdxComponents;
